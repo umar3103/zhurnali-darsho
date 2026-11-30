@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Журнал">
+<title>Журнали дарсҳо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f2f6f4;--card:#fff;--ink:#0f2a22;--ink2:#2c443a;--mute:#66796f;--line:#dde6e1;--line2:#ebf1ee;--soft:#f7faf8;
+ --green:#0b4f3c;--green2:#0d6b52;--teal:#0f9488;--tealbg:#e3f4f1;--tealbg2:#f1faf8;
+ --ok:#15803d;--okbg:#e4f6ea;--warn:#b45309;--warnbg:#fdf1db;--bad:#c2412d;--badbg:#fdeae5;
+ --acc:var(--teal);--accbg:var(--tealbg);--star:#e0a100;
+ --r:18px;--r2:12px;
+ --sh:0 1px 2px rgba(15,42,34,.04),0 6px 18px -8px rgba(15,42,34,.10);
+ --sh2:0 2px 6px rgba(15,42,34,.04),0 24px 60px -24px rgba(15,42,34,.25);
+ --grad:linear-gradient(135deg,var(--green2) 0%,var(--teal) 100%);
+ --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+ background:radial-gradient(1100px 520px at 105% -8%,rgba(15,148,136,.11),transparent 62%),radial-gradient(800px 460px at -12% -4%,rgba(11,79,60,.08),transparent 60%),var(--bg) no-repeat}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hidden{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(104px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h2{font-size:17px;margin:20px 0 8px}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 10px 22px -10px rgba(13,107,82,.7);flex:none}
+.logo svg.i{width:22px;height:22px}
+.top h1{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:8px;flex:none}
+.lang,button{font:inherit;color:inherit}
+.lang{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 14px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:600;font-size:14px;color:var(--ink2);box-shadow:var(--sh);cursor:pointer;transition:background .2s,border-color .2s,transform .12s}
+.lang:hover{border-color:#c8d8cf;background:var(--soft)}.lang:active{transform:scale(.97)}
+.lang::before{content:"";width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+#lang{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20'/%3E%3C/svg%3E")}
+#lang::before{color:var(--teal)}
+#logout{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'/%3E%3C/svg%3E");color:var(--bad)}
+#logout:hover{background:var(--badbg);border-color:#f1cdc4}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-weight:600;font-size:14.5px;line-height:1.2;cursor:pointer;box-shadow:0 1px 2px rgba(15,42,34,.05);transition:background .2s,border-color .2s,box-shadow .2s,transform .12s,filter .2s;touch-action:manipulation}
+.btn:hover{border-color:#c8d8cf;background:var(--soft)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.lang:focus-visible,.tabs button:focus-visible{outline:3px solid rgba(15,148,136,.35);outline-offset:2px}
+.btn.primary{background:var(--grad);color:#fff;border:0;box-shadow:0 10px 20px -10px rgba(13,107,82,.7)}
+.btn.primary:hover{filter:brightness(1.07);box-shadow:0 14px 26px -12px rgba(13,107,82,.75)}
+.btn.danger{color:var(--bad);border-color:#f3d4cc}.btn.danger:hover{background:var(--badbg)}
+.btn-ok{color:var(--ok);border-color:#c8e9d2}.btn-ok:hover{background:var(--okbg)}
+.btn-warn{color:var(--warn);border-color:#f2deb6}.btn-warn:hover{background:var(--warnbg)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:13.5px;border-radius:10px}
+.btn.sm svg.i{width:15px;height:15px}
+.btn-block{width:100%;margin-top:16px}
+
+/* Forms */
+input,select,textarea{width:100%;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:16px;margin-top:6px;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
+textarea{height:auto;padding:12px 14px}
+select{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366796f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;text-overflow:ellipsis}
+input[type=date]{display:flex;align-items:center;min-width:0}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input::placeholder{color:#9aaaa2}
+input:hover,select:hover{border-color:#cbd9d1}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(15,148,136,.14)}
+input[type=checkbox]{width:20px;height:20px;margin:0;padding:0;flex:none;border-radius:6px;border:1.5px solid #b9cbc2;background:#fff;cursor:pointer;display:grid;place-items:center}
+input[type=checkbox]:checked{background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--teal)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:14px}
+label.check{display:flex;align-items:center;gap:10px;color:var(--ink2);font-weight:500;font-size:14.5px;margin-top:14px;cursor:pointer;width:fit-content}
+.field>label:first-child{margin-top:0}
+.field{min-width:0}
+
+/* Cards & common */
+.card,.lesson,.stat{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:16px 18px;margin-top:12px;box-shadow:var(--sh)}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.row>*{flex:1 1 160px;min-width:0}
+.muted,.meta{color:var(--mute);font-size:13.5px}
+.meta{display:flex;align-items:center;gap:7px}
+.meta svg.i{width:15px;height:15px;color:#8fa39a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.empty{text-align:center;color:var(--mute);padding:34px 18px;background:var(--card);border:1.5px dashed #cfdcd5;border-radius:var(--r);margin-top:12px;font-size:14.5px}
+.empty::before{content:"";display:block;width:56px;height:56px;margin:0 auto 12px;border-radius:18px;background:var(--tealbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f9488' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='17' rx='2.5'/%3E%3Cpath d='M16 2.5v4M8 2.5v4M3 10h18M9.5 15.5h5'/%3E%3C/svg%3E") center/26px no-repeat}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;background:var(--line2);color:var(--ink2);white-space:nowrap;line-height:1.4}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.75}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--tealbg2);border:1px solid #cdebe5;color:var(--ink2);padding:12px 14px;border-radius:14px;font-size:14px;margin-top:14px;line-height:1.5}
+.note::before{content:"";width:18px;height:18px;flex:none;margin-top:1px;background:var(--teal);-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat;--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E")}
+.dangerText{color:var(--bad)}
+.count{min-width:30px;height:26px;padding:0 9px;border-radius:999px;background:var(--line2);color:var(--ink2);font-size:12.5px;font-weight:700;display:inline-grid;place-items:center;flex:none}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin:26px 0 10px;color:var(--ink)}
+.sec-title::before{content:"";width:4px;height:18px;border-radius:4px;background:var(--grad)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#content>*{animation:rise .3s ease both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Page head */
+.page-head{display:flex;align-items:center;gap:12px;margin:20px 0 2px}
+.ph-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2);box-shadow:var(--sh);color:var(--teal);flex:none}
+.ph-icon svg.i{width:21px;height:21px}
+.ph-icon.sm{width:36px;height:36px;border-radius:11px;background:var(--tealbg);border:0;box-shadow:none;color:var(--green2)}
+.ph-icon.sm svg.i{width:18px;height:18px}
+.page-head h2{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--ink);line-height:1.25}
+
+/* Sidebar / navigation */
+.userbox{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
+.uavatar{width:42px;height:42px;border-radius:13px;background:var(--tealbg);color:var(--green2);display:grid;place-items:center;flex:none}
+.uavatar svg.i{width:20px;height:20px}
+.uinfo{min-width:0;flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#who{font-weight:600;color:var(--ink);font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%}
+#role{background:var(--tealbg);color:var(--green2)}
+.tabs{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(15,42,34,.25)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;border:0;background:none;border-radius:14px;color:var(--mute);cursor:pointer;min-width:0;transition:color .2s,background .2s;touch-action:manipulation}
+.tabs .ic{width:52px;height:30px;border-radius:999px;display:grid;place-items:center;transition:background .2s,color .2s}
+.tabs .ic svg.i{width:21px;height:21px}
+.tabs button.on{color:var(--green)}
+.tabs button.on .ic{background:var(--tealbg);color:var(--green2)}
+.tl{display:flex;flex-direction:column;align-items:center;line-height:1.2;min-width:0;max-width:100%}
+.tl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tl .tg{font-size:11.5px;font-weight:700}
+.tl .ru{font-size:10px;font-weight:500;opacity:.8}
+
+/* Lessons */
+.filters{margin-top:14px}
+.lesson-list{display:grid;gap:12px;margin-top:12px;align-items:start}
+.lesson{position:relative;overflow:hidden;margin-top:0;padding-left:20px}
+.lesson::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+.lesson.st-present::before{background:var(--ok)}.lesson.st-late::before{background:#e59a26}.lesson.st-absent::before{background:var(--bad)}
+.lesson-head{display:flex;gap:14px;align-items:flex-start}
+.num{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:var(--grad);box-shadow:0 8px 16px -8px rgba(13,107,82,.6)}
+.lesson-info{flex:1;min-width:0;display:grid;gap:3px}
+.lesson-info b{font-size:16px;font-weight:700;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.lesson-status{flex:none;padding-top:2px}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.actions .btn{padding:10px 6px}
+.lesson-extra{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.lesson-extra>label:first-child{margin-top:0}
+.lesson-extra .row{gap:8px}
+.lesson-extra .row>*{flex:1 1 120px}
+.lesson-extra>input{margin-top:8px}
+
+/* Reports */
+.stats .stat{margin:0;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:16px}
+.stats .stat::after{content:"";position:absolute;right:-28px;top:-28px;width:96px;height:96px;border-radius:50%;background:currentColor;opacity:.06}
+.si{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}
+.stat b{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1;display:block;color:var(--ink)}
+.stat small{color:var(--mute);font-size:13px;font-weight:500}
+.s-total{color:var(--teal)}.s-total .si{background:var(--tealbg)}
+.s-ok{color:var(--ok)}.s-ok .si{background:var(--okbg)}
+.s-late{color:var(--warn)}.s-late .si{background:var(--warnbg)}
+.s-abs{color:var(--bad)}.s-abs .si{background:var(--badbg)}
+.s-pres{color:var(--green)}.s-pres .si{background:#e2ede8}
+.stats .s-pres{grid-column:1/-1}
+.cards{display:grid;gap:12px}
+.cards .card{margin:0}
+.tcard{transition:box-shadow .2s,transform .2s}
+.tcard:hover{box-shadow:var(--sh2)}
+.tc-head{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#e3f4f1,#cdeae3);color:var(--green);font-weight:800;font-size:15px;display:grid;place-items:center;flex:none;letter-spacing:.02em}
+.tc-name{min-width:0;flex:1}
+.tc-name b{display:block;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.tc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.tc-stats span{background:var(--soft);border:1px solid var(--line2);border-radius:11px;padding:8px 10px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.tc-stats b{font-size:17px;color:var(--ink);font-weight:700;margin-top:2px}
+
+/* Catalog */
+.section{padding:0;overflow:hidden;margin-top:16px}
+.sec-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line2)}
+.sec-head h2{margin:0;font-size:17px;font-weight:700;flex:1;min-width:0}
+.add-row{display:flex;gap:8px;padding:14px 18px;background:var(--soft);border-bottom:1px solid var(--line2)}
+.add-row input{margin:0;flex:1;min-width:0;background:#fff}
+.add-row .btn{flex:none}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.item{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--line2);min-height:58px;transition:background .15s}
+.item:hover{background:var(--soft)}
+.item-name{flex:1;min-width:0;font-weight:500;color:var(--ink);overflow-wrap:anywhere;line-height:1.35}
+.item-actions{display:flex;gap:6px;flex:none}
+.item.archived .item-name{color:var(--mute)}
+.item.archived .item-actions .danger{background:var(--line2);color:var(--mute);border-color:var(--line)}
+
+/* Schedule */
+.form-grid{display:grid;grid-template-columns:1fr;gap:14px 16px}
+.day{padding:0;overflow:hidden}
+.day-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line2);background:linear-gradient(180deg,#fbfdfc,#fff)}
+.day-badge{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;flex:none}
+.day-head b{flex:1;font-size:16px}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:700;padding:10px 18px;background:var(--soft);border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:11px 18px;border-bottom:1px solid var(--line2);vertical-align:middle;color:var(--ink2)}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#f6faf8}
+.tbl td:nth-child(4){color:var(--ink);font-weight:500}
+.lnum{display:inline-flex;align-items:center;padding:3px 10px;border-radius:8px;background:var(--tealbg);color:var(--green2);font-weight:700;font-size:13px;white-space:nowrap}
+
+/* Login */
+.login{display:grid;grid-template-columns:1fr;max-width:980px;margin:3vh auto 0;background:var(--card);border-radius:24px;box-shadow:var(--sh2);border:1px solid var(--line2);overflow:hidden}
+.login-art{display:none}
+.login-form{padding:28px 22px 26px}
+.lf-icon{width:54px;height:54px;border-radius:17px;background:var(--grad);color:#fff;display:grid;place-items:center;margin-bottom:18px;box-shadow:0 12px 24px -12px rgba(13,107,82,.7)}
+.lf-icon svg.i{width:24px;height:24px}
+.login-form h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px;line-height:1.25;color:var(--ink)}
+.input-icon{position:relative}
+.input-icon svg.i{position:absolute;left:14px;top:calc(50% + 3px);transform:translateY(-50%);color:#8fa39a;pointer-events:none}
+.input-icon input{padding-left:44px;height:50px}
+#signIn{width:100%;margin-top:22px;min-height:52px;font-size:16px}
+
+/* Author */
+.author{margin-top:40px;padding:22px 16px 4px;text-align:center;color:var(--mute);font-size:13px;line-height:1.65;border-top:1px solid var(--line)}
+.author b{display:block;color:var(--green);font-size:15px;font-weight:700;margin-top:2px;letter-spacing:-.01em}
+.author .copy{margin-top:8px;font-size:12.5px;opacity:.9}
+
+/* Responsive */
+@media (max-width:520px){
+ .top h1{font-size:18px}.logo{width:38px;height:38px;border-radius:12px}
+ .lang{padding:0 12px;height:40px}
+ #logout{font-size:0;gap:0;width:40px;padding:0;justify-content:center}
+ .lesson-head{flex-wrap:wrap}
+ .lesson-status{width:100%;padding:0 0 0 58px}
+ .card,.lesson{padding:14px 15px}.lesson{padding-left:17px}
+ .item{padding:10px 14px;flex-wrap:wrap}.sec-head,.add-row{padding-left:14px;padding-right:14px}
+ .item-name{flex-basis:calc(100% - 10px)}
+ .item-actions{width:100%}.item-actions .btn{flex:1}
+ .tc-stats span{padding:7px 8px}
+}
+@media (max-width:639px){
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl tr{padding:12px 16px;border-bottom:1px solid var(--line2)}
+ .tbl tbody tr:last-child{border-bottom:0}
+ .tbl td{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border:0;text-align:right}
+ .tbl td::before{content:attr(data-l);color:var(--mute);font-size:12.5px;text-align:left;flex:none}
+ .tbl td:first-child{margin-bottom:4px}
+ .tbl tbody tr:hover td{background:none}
+}
+@media (min-width:640px){
+ .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(5,minmax(0,1fr))}.stats .s-pres{grid-column:auto}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .login-form{padding:40px 36px}
+}
+@media (min-width:860px){
+ .login{grid-template-columns:1.05fr 1fr;margin-top:5vh}
+ .login-art{display:flex;position:relative;flex-direction:column;padding:44px 40px;color:#fff;min-height:540px;overflow:hidden;background:radial-gradient(circle at 88% 12%,rgba(255,255,255,.18),transparent 38%),linear-gradient(155deg,#093a2d 0%,var(--green2) 55%,var(--teal) 100%)}
+ .login-art::before,.login-art::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
+ .login-art::before{width:380px;height:380px;right:-140px;bottom:-140px}
+ .login-art::after{width:240px;height:240px;right:-70px;bottom:-70px;background:rgba(255,255,255,.05)}
+ .la-logo{width:58px;height:58px;border-radius:17px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center}
+ .la-logo svg.i{width:28px;height:28px}
+ .la-title{font-size:32px;font-weight:800;letter-spacing:-.025em;margin-top:26px;line-height:1.15}
+ .la-list{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:10px;position:relative;z-index:1}
+ .la-list li{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);font-weight:500;font-size:14.5px}
+ .la-list li span{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+ .la-list li svg.i{width:17px;height:17px}
+ .login-form{padding:52px 44px;display:flex;flex-direction:column;justify-content:center}
+}
+@media (min-width:960px){
+ .wrap{padding:28px 28px 32px}
+ .top{margin-bottom:24px}
+ .top h1{font-size:22px}.logo{width:46px;height:46px}
+ #main{display:grid;grid-template-columns:268px minmax(0,1fr);gap:26px;align-items:start}
+ .side{position:sticky;top:20px;display:flex;flex-direction:column;gap:14px}
+ .uinfo{flex-direction:column;align-items:flex-start;gap:4px}
+ .tabs{position:static;display:flex;flex-direction:column;gap:4px;padding:10px;background:var(--card);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--sh);-webkit-backdrop-filter:none;backdrop-filter:none}
+ .tabs button{flex-direction:row;justify-content:flex-start;gap:12px;padding:9px 10px;border-radius:13px;text-align:left;color:var(--ink2)}
+ .tabs button:hover{background:var(--soft)}
+ .tabs .ic{width:40px;height:40px;border-radius:12px;background:var(--line2);color:var(--mute)}
+ .tabs button.on{background:var(--tealbg2);color:var(--green)}
+ .tabs button.on .ic{background:var(--grad);color:#fff;box-shadow:0 8px 16px -8px rgba(13,107,82,.65)}
+ .tl{align-items:flex-start}
+ .tl .tg{font-size:14.5px}.tl .ru{font-size:12.5px;opacity:.75}
+ .page-head{margin-top:0}
+ .page-head h2{font-size:24px}
+}
+@media (min-width:1100px){
+ .lesson-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><span class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><h1>Журнали дарсҳо</h1></div><div class="top-actions"><button class="lang" id="lang">Русский</button><button class="lang hidden" id="logout" aria-label="Выйти">Выйти</button></div></header>
+<section id="login" class="login">
+<div class="login-art" aria-hidden="true">
+<div class="la-logo"><svg class="i" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div>
+<div class="la-title">Журнали дарсҳо</div>
+<ul class="la-list">
+<li><span><svg class="i" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>Дарсҳо / Уроки</li>
+<li><span><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M12 10v7M17 6v11"/></svg></span>Ҳисобот / Отчёт</li>
+<li><span><svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></span>Маълумот / Справочники</li>
+<li><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></span>Ҷадвал / Расписание</li>
+</ul>
+</div>
+<div class="login-form">
+<div class="lf-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+<h2>Вуруд ба журнал / Вход в журнал</h2>
+<label for="email">Email</label><div class="input-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg><input id="email" type="email" autocomplete="username" placeholder="email"></div>
+<label for="password">Пароль / Пароль</label><div class="input-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+<button class="btn primary" id="signIn">Войти</button>
+<div id="loginMsg" class="note">Войдите под учётной записью, созданной в Supabase Authentication → Users.</div>
+</div>
+</section>
+<section id="main" class="hidden">
+<aside class="side">
+<div class="userbox"><span class="uavatar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="uinfo"><div class="muted" id="who"></div><span class="pill" id="role"></span></div></div>
+<nav class="tabs">
+<button class="on" data-tab="lessons"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span class="tl"><span class="tg">Дарсҳо</span><span class="ru">Уроки</span></span></button>
+<button data-tab="reports"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v2M12 10v7M17 6v11"/></svg></span><span class="tl"><span class="tg">Ҳисобот</span><span class="ru">Отчёт</span></span></button>
+<button data-tab="catalog"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></span><span class="tl"><span class="tg">Маълумот</span><span class="ru">Справочники</span></span></button>
+<button data-tab="schedule"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></span><span class="tl"><span class="tg">Ҷадвал</span><span class="ru">Расписание</span></span></button>
+<button data-tab="observations" id="observationsTab"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/><rect x="8" y="2" width="8" height="6" rx="2"/><path d="m8 14 2.5 2.5L16 11"/></svg></span><span class="tl"><span class="tg">Назорат</span><span class="ru">Контроль</span></span></button>
+</nav>
+</aside>
+<div id="content"></div>
+</section>
+<footer class="author"><div>Муаллиф ва таҳиягар:</div><b>Абдуллоев Умрали Абдулович</b><div class="copy">© 2026. Ҳамаи ҳуқуқҳо ҳифз шудаанд.</div></footer></div>
+<script>
+// UI helpers (icons and page headings) — presentation only
+const ICONS={lessons:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',reports:'<path d="M3 3v18h18"/><path d="M7 15v2M12 10v7M17 6v11"/>',catalog:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>',schedule:'<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',teachers:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',subjects:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',study_groups:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',plus:'<path d="M12 5v14M5 12h14"/>',download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',total:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/>',ok:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',late:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3 2 6M22 6l-3-3"/>',absent:'<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>',pres:'<path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>',save:'<path d="M20 6 9 17l-5-5"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',archive:'<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>'};
+const ic=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
+const TAB_TITLES={lessons:'Дарсҳо / Уроки',reports:'Ҳисобот / Отчёт',catalog:'Маълумот / Справочники',schedule:'Ҷадвал / Расписание',observations:'Назорати сифати дарсҳо'};
+const pageHead=t=>'<div class="page-head"><span class="ph-icon">'+ic(t)+'</span><h2>'+TAB_TITLES[t]+'</h2></div>';
+const initials=n=>String(n||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'—';
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://jjoejtsvwxexqpwdqlle.supabase.co';
+const SUPABASE_KEY='sb_publishable_B7JxJGQ4cufQ42MfK3PnaQ_UpZvke2R';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const TEACHERS=["Азизода С.Б.","Аёмбекова С.","Баёнов Б.","Бобоназарзода М.","Давлатзода А.Д.","Зумратов Қ.","Мавлонова С.Б.","Маҳмадалиева Н.","Миров Ш.","Мирсаидова Ҳ.Б.","Мискинова Н.М.","Назархудоева Г.Ф.","Насуллоева Т.Н.","Норов Д.Р.","Парвинзода А.П.","Пиракова Р.Ф.","Саймузафарзода С.С.","Табаров М.Э.","Тиллоева М.","Файзулозода Б.Б.","Худойбердиева М.Э.","Шарипов Б.Т.","Шоихуртекзодои Ш.","Шораҳимова З.","Шукурова С.Д.","Юнусова Ш.Ш.","Ғайбулозода З.","Ғафурова М.Н.","Қурбонзода М.С.","Қурбонов А.А.","Ҷунайдуллозода М.Ҷ."];
+const SUBJECTS=["Забони модарӣ","Ҳифзи меҳнат ва экология","Таърихи умумӣ","Биология","ФИ-Ҳуҷҷатгузории корӣ","Забони русӣ","Забони хориҷӣ","Физика","Асосҳои соҳибкори","Технологияи иттилоотӣ","Асосҳои реклама","Таърихи халқи тоҷик","Муҳосиб 1С","Ҳисоби муҳосибӣ","Асосҳои омузиши интернет ва шабакаҳо","Ситемаи идоракунии базаи маълумотҳо","Маърифати оиладорӣ","Химия","Маводшиносӣ","Системаи амалёти ва барномаҳои офиси","ОДҲ","ФИ-Менеҷменти савдо","ТИКХУ","Истифодабарии техникаи компютерӣ","Системаи амалёти ва барномаҳои офисӣ","Геометрия","Молшиносии маводи хӯрока","Тарбияи ҷисмонӣ","ФИ-ТХКУ","Баҳисобгирӣ ва гузориш","Алгебра","Баҳисобгири ва гузориш","Зеҳни сунъи ва рақамикунони","Молшиносии маводи ғайрихӯрока","География","Техналогияи тахасусӣ","Ҳисоби савдо","Адабиёти тоҷик","Менеҷменти савдо","Назарияи муҳосибӣ","Физиологияи ғизо","ФИ-Нархгузорӣ ва ҳисоб","ФИ- Таҷҳизоти компютерӣ","Сохтори компютери фарди","ФИ-Истифодаи техникаи компютери","Менеҷменти сайёҳӣ","Ҳуқуқи инсон","Молшиноси маводи ғайри хурока","Сохтори компютерӣ фардӣ","Асосҳои омузиши интернет","Забонҳои барномасози","Таҳлили амалёти хоҷагидори","Расмкаши ва шаклсозӣ","Забони хориҷӣ-касбомузӣ","Таҷҳизоти муассисаи савдо","ФИ-Молшиносии маводи хӯрока","ТКХУ","Масолеҳшиносӣ","Асосҳои омӯзиши интернет","Технологияи тахассусӣ","Туроперейтинг"];
+const GROUPS=[["275","Ошпаз-каннод"],["276","Ошпаз-каннод"],["277","Ошпази таомҳои хориҷӣ"],["278","Туроператор"],["279","Ҳисобдор (бо донистани компютер)"],["280","Ҳисобдор (бо донистани компютер)"],["281","Хазинадор-назоратчӣ"],["282","Системаи компютерӣ ва Интернет-технология"],["283","Системаи компютерӣ ва Интернет-технология"],["264","Ошпаз-каннод"],["266","Ҳисобдор (бо донистани компютер)"],["267","Хазинадор-назоратчӣ"],["268","Системаи компютерӣ ва Интернет-технология"],["270","Системаи компютерӣ ва Интернет-технология"],["274","Хазинадор-назоратчӣ"]];
+
+// Исходное расписание из первоначального журнала: 7 дней × 7 уроков × 15 групп.
+const ORIGINAL_X=[[[0,[0,11],[1,28],[2,0],[3,3],[4,30],0,[5,25],[6,9],[7,15],[8,6],0,[8,17],[9,12],[10,2]],[0,[0,11],[1,28],[11,0],[3,3],[12,30],0,[5,25],[6,9],[7,15],[13,20],0,[14,13],[15,12],[10,2]],[0,[7,15],[16,25],[1,28],[2,0],[3,3],0,[0,11],[17,27],[18,10],[6,9],0,[19,13],[15,12],[9,7]],[0,[7,15],[20,21],[1,28],[11,0],[9,12],0,[0,11],[17,27],[18,10],[3,1],0,[6,9],[5,25],[21,30]],[0,[3,3],[9,12],[16,25],[1,28],[2,0],0,[6,9],[0,11],[22,10],[23,20],0,[24,13],[25,15],[26,2]],[0,[3,3],[27,5],[5,25],[1,28],[11,0],0,[6,9],[0,11],[28,10],[25,15],0,[3,1],[24,12],[29,30]],[0,0,0,0,0,[16,25],0,0,0,[0,11],0,0,0,0,0]],[[[0,11],0,[2,0],[3,3],[5,25],[1,28],[6,9],0,[3,1],[30,26],[7,15],[31,29],0,[32,12],[33,2]],[[0,11],0,[11,0],[3,3],[5,25],[27,5],[3,1],0,[34,28],[30,26],[7,15],[31,29],0,[19,12],[6,9]],[[7,15],0,[0,11],[9,12],[16,25],[6,9],[3,1],0,[1,28],[35,10],[13,20],[8,17],0,[30,26],[36,30]],[[7,15],0,[0,11],[5,25],[20,21],[6,9],[25,14],0,[1,28],[9,19],[9,12],[36,29],0,[30,26],[36,30]],[[37,11],0,[25,14],[20,21],[27,5],[7,15],[34,28],0,[3,1],[5,25],[23,20],[38,29],0,[32,12],[33,2]],[[37,11],0,[34,28],[27,5],[9,12],[7,15],[6,9],0,[25,14],[5,25],[27,16],[10,29],0,0,[27,5]],[0,0,0,0,0,0,0,0,0,0,[0,11],0,0,0,0]],[[[5,25],[1,28],0,[0,11],[6,9],[39,30],[2,0],[25,14],0,[40,10],[39,20],[7,15],[30,26],0,[26,2]],[[5,25],[1,28],0,[0,11],[6,9],[25,14],[11,0],[9,7],0,[22,10],[39,20],[7,15],[30,26],0,[26,2]],[[41,18],[37,11],0,[7,15],[25,14],[1,28],[27,5],[42,7],0,[8,20],[5,25],[30,26],[43,13],0,[29,30]],[[25,14],[37,11],0,[7,15],[4,6],[20,21],[1,28],[27,5],0,[37,18],[5,25],[30,26],[44,13],0,[29,30]],[[1,28],[20,21],0,[25,14],[12,20],[5,25],[10,8],[37,11],0,[25,15],[30,26],[10,29],[14,13],0,[2,0]],[[1,28],[25,14],0,[45,22],[39,6],[5,25],[26,8],[37,11],0,[11,0],[30,26],[25,15],[37,18],0,[33,2]],[0,0,0,[37,11],0,0,0,[16,25],0,0,0,0,0,0,0]],[[[9,12],[46,24],[3,3],0,[0,11],[30,26],[5,25],[1,28],[20,21],0,[13,20],[47,29],[7,15],[17,27],0],[[3,3],[6,9],[46,24],0,[0,11],[30,26],[5,25],[1,28],[48,19],0,[17,27],[47,29],[7,15],[43,12],0],[[3,3],[2,0],[37,11],0,[7,15],[46,24],[30,26],[17,27],[42,19],0,[37,18],[1,28],[5,25],[6,9],0],[[46,24],[11,0],[37,11],0,[7,15],[34,28],[30,26],[17,27],[27,5],0,[49,20],[38,29],[5,25],[50,12],0],[[27,5],[6,9],[41,24],0,[37,11],[3,3],[1,28],[30,26],[2,0],0,[51,6],[5,25],[9,12],[7,15],0],[[20,21],[18,23],[3,3],0,[37,11],0,[17,27],[30,26],[11,0],0,[19,6],[5,25],[27,16],[7,15],0],[0,0,0,0,0,0,0,0,0,0,0,[0,11],0,0,0]],[[[17,4],[52,23],[30,26],[53,9],0,[0,11],[17,27],[46,24],[5,25],[40,10],0,[11,0],[1,28],[44,12],[21,30]],[[17,4],[27,5],[30,26],[34,28],0,[0,11],[46,24],[20,21],[5,25],[17,27],0,[10,29],[15,13],[44,12],[6,9]],[[52,24],[30,26],[5,25],[6,9],0,[17,4],[20,21],[2,0],[37,11],[1,28],0,[17,27],[44,13],[14,12],[54,30]],[[18,24],[30,26],[5,25],[6,9],0,[17,4],[55,8],[11,0],[37,11],[56,10],0,[36,29],[25,15],[14,12],[1,28]],[[2,0],[17,4],[6,9],[30,26],0,[37,11],[16,25],[34,28],[7,15],[35,10],0,[21,29],[32,13],[37,18],[57,24]],[[11,0],[17,4],[18,24],[30,26],0,[37,11],[9,12],0,[7,15],[28,10],0,[21,29],0,[5,25],[54,30]],[0,0,0,[37,11],0,0,0,0,0,0,0,0,0,0,0]],[[[6,9],[5,25],[7,15],[17,4],[34,28],0,[0,11],[48,7],[30,26],[3,1],[11,0],[9,12],[32,13],[8,2],[57,24]],[[6,9],[5,25],[7,15],[17,4],[46,24],0,[0,11],[58,7],[30,26],[56,10],[1,28],[3,1],[11,0],[50,12],[10,2]],[[30,26],[41,23],[59,24],[60,22],[17,4],0,[7,15],[3,1],[16,25],[27,16],[12,20],[6,9],[50,13],[1,28],[0,11]],[[30,26],[34,28],[6,9],[46,24],[17,4],0,[7,15],[3,1],[9,19],[18,10],[19,6],[37,18],[50,13],[0,11],[5,25]],[[16,25],[9,12],[17,4],0,[30,26],0,[37,11],[7,15],[46,24],[6,9],[12,20],[27,16],[15,13],[3,1],[1,28]],[[34,28],[16,25],[17,4],0,[30,26],0,[37,11],[7,15],[58,19],0,0,0,[17,27],[27,16],[8,23]],[0,0,0,0,0,0,0,0,0,0,0,0,[0,11],0,0]]];
+
+let user=null,profile=null,tab='lessons',lang='ru',teachers=[],subjects=[],groups=[],schedule=[],records=[];
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isAdmin=()=>profile?.role==='admin', canEdit=()=>['admin','operator'].includes(profile?.role);
+function msg(s){$('loginMsg').textContent=s}
+$('signIn').onclick=async()=>{msg('Проверяем вход…');let {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg(error.message);return}await start(data.user)};
+$('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('lang').onclick=()=>{lang=lang==='ru'?'tg':'ru';$('lang').textContent=lang==='ru'?'Тоҷикӣ':'Русский';render()};
+sb.auth.getSession().then(async({data})=>{if(data.session)await start(data.session.user)});
+async function start(u){user=u;let {data:p,error}=await sb.from('profiles').select('*').eq('id',u.id).single();if(error||!p){msg('Профиль пользователя не найден. Проверьте profiles в Supabase.');return}profile=p;$('login').classList.add('hidden');$('main').classList.remove('hidden');$('logout').classList.remove('hidden');$('who').textContent=p.full_name||u.email;$('role').textContent=p.role;await loadAll();render()}
+async function loadAll(){let [a,b,c,d,e]=await Promise.all([sb.from('teachers').select('*').order('full_name'),sb.from('subjects').select('*').order('name'),sb.from('study_groups').select('*').order('name'),sb.from('schedule_entries').select('*,teachers(full_name),subjects(name),study_groups(name)').order('weekday').order('lesson_number'),sb.from('lesson_records').select('*').order('lesson_date',{ascending:false}).limit(3000)]);for(let x of [a,b,c,d,e])if(x.error)console.warn(x.error);teachers=a.data||[];subjects=b.data||[];groups=c.data||[];schedule=d.data||[];records=e.data||[]}
+async function seed(){
+ if(!isAdmin())return alert('Только администратор может выполнить первоначальную загрузку.');
+ if(!confirm('Загрузить исходные списки и полное расписание из старого журнала? Существующие совпадающие уроки будут обновлены.'))return;
+ for(const [table,field,values] of [['teachers','full_name',TEACHERS],['subjects','name',SUBJECTS],['study_groups','name',GROUPS.map(([n,name])=>'№'+n+' · '+name)]]){
+  let {data,error}=await sb.from(table).select(field);if(error){alert(error.message);return}
+  let have=new Set((data||[]).map(x=>x[field]));let missing=values.filter(v=>!have.has(v));
+  if(missing.length){let ins=await sb.from(table).insert(missing.map(v=>({[field]:v})));if(ins.error){alert('Ошибка '+table+': '+ins.error.message);return}}
+ }
+ await loadAll();
+ const teacherByName=new Map(teachers.map(x=>[x.full_name,x.id]));
+ const subjectByName=new Map(subjects.map(x=>[x.name,x.id]));
+ const groupByName=new Map(groups.map(x=>[x.name,x.id]));
+ const rows=[];let missingRefs=[];
+ for(let d=0;d<ORIGINAL_X.length;d++)for(let p=0;p<ORIGINAL_X[d].length;p++)for(let g=0;g<ORIGINAL_X[d][p].length;g++){
+  const cell=ORIGINAL_X[d][p][g];if(!Array.isArray(cell))continue;
+  const [si,ti]=cell;const groupName='№'+GROUPS[g][0]+' · '+GROUPS[g][1];
+  const teacherId=teacherByName.get(TEACHERS[ti]),subjectId=subjectByName.get(SUBJECTS[si]),groupId=groupByName.get(groupName);
+  if(!teacherId||!subjectId||!groupId){missingRefs.push({d,p,g,si,ti});continue}
+  rows.push({weekday:d,lesson_number:p+1,group_id:groupId,teacher_id:teacherId,subject_id:subjectId});
+ }
+ for(let i=0;i<rows.length;i+=100){let {error}=await sb.from('schedule_entries').upsert(rows.slice(i,i+100),{onConflict:'weekday,lesson_number,group_id'});if(error){alert('Справочники загружены, но ошибка при переносе расписания: '+error.message+'\nУроков подготовлено: '+rows.length);return}}
+ await loadAll();render();alert('Готово! Загружены преподаватели, предметы, группы и '+rows.length+' записей расписания на 7 дней.');
+}
+
+function nav(){document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);b.onclick=()=>{tab=b.dataset.tab;render()}})}
+function render(){nav();const obTab=$('observationsTab');if(obTab)obTab.classList.toggle('hidden',!['admin','operator','viewer'].includes(profile?.role));if(tab==='lessons')renderLessons();if(tab==='reports')renderReports();if(tab==='catalog')renderCatalog();if(tab==='schedule')renderSchedule();if(tab==='observations')renderObservations()}
+function renderLessons(){let today=new Date().toISOString().slice(0,10);let h=pageHead('lessons')+'<div class="card filters"><div class="row"><div class="field"><label>Сана / Дата</label><input type="date" id="ldate" value="'+today+'"></div><div class="field"><label>Гурӯҳ / Группа</label><select id="lgroup">'+groups.filter(x=>x.is_active!==false).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')+'</select></div></div></div><div id="lessonList" class="lesson-list"></div>';$('content').innerHTML=h;const draw=()=>{let date=$('ldate').value,gid=$('lgroup').value;let rows=schedule.filter(s=>s.weekday===((new Date(date+'T12:00:00').getDay()+6)%7)&&s.group_id===gid);let out='';rows.forEach(s=>{let r=records.find(x=>x.lesson_date===date&&x.lesson_number===s.lesson_number&&x.group_id===gid);out+=`<div class="lesson${r?' st-'+esc(r.attendance):''}"><div class="lesson-head"><span class="num">${s.lesson_number}</span><div class="lesson-info"><b>${esc(s.subjects?.name||'Фан')}</b><span class="meta">${ic('user')}${esc(s.teachers?.full_name||'')}</span><span class="meta">${ic('clock')}Вақт / Время: ${['08:00–08:45','08:50–09:35','09:40–10:25','10:40–11:25','11:30–12:15','12:20–13:15','13:20–14:05'][s.lesson_number-1]||''}</span></div><div class="lesson-status">${r?`<span class="pill ${r.attendance==='present'?'ok':r.attendance==='late'?'warn':'bad'}">${r.attendance==='present'?'Вовремя':r.attendance==='late'?'Опоздал '+r.late_minutes+' мин':'Не провёл'}</span>`:'<span class="pill">Нет отметки</span>'}</div></div>${canEdit()?`<div class="actions"><button class="btn btn-ok" data-mark="${s.id}" data-st="present">${ic('ok')}Вовремя</button><button class="btn btn-warn" data-mark="${s.id}" data-st="late">${ic('clock')}Опоздал</button><button class="btn danger" data-mark="${s.id}" data-st="absent">${ic('absent')}Не провёл</button></div><div class="lesson-extra"><label>Опоздание, минут / Баҳо / Заметка</label><div class="row"><input type="number" inputmode="numeric" min="1" max="120" id="min-${s.id}" placeholder="Минуты"><input type="number" inputmode="numeric" min="1" max="5" id="rate-${s.id}" placeholder="Оценка 1–5"></div><input id="note-${s.id}" placeholder="Заметка"><label class="check"><input type="checkbox" id="pres-${s.id}"> Была презентация</label></div>`:''}</div>`});$('lessonList').innerHTML=out||'<div class="empty">На эту дату и группу расписание не заполнено. Добавьте уроки во вкладке «Расписание».</div>';};$('ldate').onchange=draw;$('lgroup').onchange=draw;draw();
+$('lessonList').onclick=async e=>{let b=e.target.closest('[data-mark]');if(!b)return;let s=schedule.find(x=>x.id===b.dataset.mark),date=$('ldate').value,gid=$('lgroup').value;let mins=Number($('min-'+s.id)?.value||0),rating=Number($('rate-'+s.id)?.value||0),note=$('note-'+s.id)?.value||'',presentation=$('pres-'+s.id)?.checked||false;if(b.dataset.st==='late'&&mins<1){alert('Укажите количество минут опоздания');return}let payload={lesson_date:date,lesson_number:s.lesson_number,group_id:gid,teacher_id:s.teacher_id,subject_id:s.subject_id,attendance:b.dataset.st,late_minutes:b.dataset.st==='late'?mins:0,presentation,rating:rating||null,note,updated_by:user.id};let old=records.find(x=>x.lesson_date===date&&x.lesson_number===s.lesson_number&&x.group_id===gid);let q=old?sb.from('lesson_records').update(payload).eq('id',old.id):sb.from('lesson_records').insert({...payload,created_by:user.id});let {error}=await q;if(error)alert(error.message);else{await loadAll();renderLessons()}}}
+const OBS_CRITERIA=[
+ ['preparation','Омодагии омӯзгор',10],['goals','Мақсад ва вазифаҳои дарс',10],['knowledge','Дониши фаннӣ ва маҳорати методӣ',15],['curriculum','Мутобиқат ба нақшаи таълимӣ',10],['methods','Усулҳои фаъоли таълим',10],['technology','Технология ва воситаҳои аёнӣ',10],['engagement','Ҷалби хонандагон',10],['assessment','Санҷиш ва арзёбии дониш',10],['discipline','Муҳити таълим ва интизом',5],['summary','Ҷамъбаст ва вазифаи хонагӣ',10]
+];
+async function renderObservations(){
+ let h=pageHead('observations');
+ h+='<div class="note">Назорати нақшавӣ ва ғайринақшавӣ. Холҳои сабтшуда танҳо аз ҷониби администратор ислоҳ карда мешаванд. Омӯзгор танҳо натиҷаи худро мебинад.</div>';
+ if(canEdit()){
+  h+='<div class="card"><h2 style="margin-top:0">Сабти нави назорат</h2><div class="form-grid"><div class="field"><label>Сана</label><input type="date" id="obsDate" value="'+new Date().toISOString().slice(0,10)+'"></div><div class="field"><label>Намуди назорат</label><select id="obsKind"><option value="planned">Нақшавӣ</option><option value="unplanned">Ғайринақшавӣ</option></select></div><div class="field"><label>Омӯзгор</label><select id="obsTeacher">'+teachers.filter(x=>x.is_active!==false).map(x=>`<option value="${x.id}">${esc(x.full_name)}</option>`).join('')+'</select></div><div class="field"><label>Фан</label><select id="obsSubject">'+subjects.filter(x=>x.is_active!==false).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')+'</select></div><div class="field"><label>Гурӯҳ</label><select id="obsGroup">'+groups.filter(x=>x.is_active!==false).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')+'</select></div><div class="field"><label>Намуди дарс</label><select id="obsLessonType"><option value="theory">Назариявӣ</option><option value="practical">Амалӣ</option><option value="industrial">Таълими истеҳсолӣ</option></select></div></div><label>Мавзӯи дарс</label><input id="obsTopic" placeholder="Мавзӯи дарс"><h2 class="sec-title">Меъёрҳои арзёбӣ (100 хол)</h2><div id="obsCriteria">'+OBS_CRITERIA.map(([code,name,max])=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line2)"><div style="flex:3"><b>${esc(name)}</b><div class="muted">Ҳадди аксар: ${max}</div></div><div style="flex:1"><input type="number" inputmode="decimal" min="0" max="${max}" step="0.5" id="score-${code}" placeholder="0–${max}" value="0"></div></div>`).join('')+'</div><label>Ҷиҳатҳои мусбат</label><textarea id="obsStrengths" rows="2" placeholder="Ҷиҳатҳои мусбати дарс"></textarea><label>Хулосаи назорат</label><textarea id="obsConclusion" rows="2" placeholder="Хулосаи умумӣ"></textarea><label>Камбудии ошкоршуда (агар бошад)</label><textarea id="obsDeficiency" rows="2" placeholder="Камбудӣ"></textarea><label>Тавсияи пешниҳодшуда (агар бошад)</label><textarea id="obsRecommendation" rows="2" placeholder="Тавсия барои омӯзгор"></textarea><div class="form-grid"><div><label>Муҳлати иҷрои тавсия</label><input type="date" id="obsDue"></div></div><button class="btn primary btn-block" id="saveObservation">'+ic('save')+' Сабт кардани натиҷаи назорат</button></div>';
+ }
+ if(isAdmin()){
+  h+='<div class="card"><h2 style="margin-top:0">Пайваст кардани ҳисоби омӯзгор</h2><div class="muted">Ҳисоби корбарро бо омӯзгори мувофиқ пайваст кунед, то омӯзгор танҳо натиҷаи худашро бинад.</div><label>Ҳисоби истифодабаранда</label><select id="mapProfile"><option value="">Интихоби ҳисоб</option></select><label>Омӯзгор</label><select id="mapTeacher">'+teachers.map(t=>`<option value="${t.id}">${esc(t.full_name)}</option>`).join('')+'</select><button class="btn btn-block" id="saveTeacherMap">Пайваст кардан</button><div id="teacherMapList" class="muted"></div></div>';
+ }
+ h+='<h2 class="sec-title">Натиҷаҳои назорат</h2><div id="observationList"><div class="empty">Маълумот бор шуда истодааст…</div></div>';
+ $('content').innerHTML=h;
+ if(isAdmin()) await loadTeacherMappings();
+ await loadObservationList();
+}
+async function loadTeacherMappings(){
+ const [p,m]=await Promise.all([sb.from('profiles').select('id,full_name,role').order('full_name'),sb.from('teacher_profiles').select('profile_id,teacher_id')]);
+ if(p.error||m.error){$('teacherMapList').textContent=(p.error||m.error).message;return}
+ const mapped=new Set((m.data||[]).map(x=>x.profile_id));$('mapProfile').innerHTML='<option value="">Интихоби ҳисоб</option>'+(p.data||[]).map(x=>`<option value="${x.id}">${esc(x.full_name||x.id)} (${esc(x.role)})${mapped.has(x.id)?' — аллакай пайваст':''}</option>`).join('');
+ $('teacherMapList').textContent='Ҳисобҳои пайвастшуда: '+(m.data||[]).length;
+}
+async function loadObservationList(){
+ const {data,error}=await sb.from('lesson_observations').select('id,observation_date,observation_type,teacher_id,subject_id,group_id,lesson_type,total_score,conclusion,teachers(full_name),subjects(name),study_groups(name),observation_scores(score,criterion_name,max_score)').order('observation_date',{ascending:false}).limit(100);
+ if(error){$('observationList').innerHTML='<div class="note dangerText">Хатои боргирии натиҷаҳо: '+esc(error.message)+'</div>';return}
+ if(!data?.length){$('observationList').innerHTML='<div class="empty">Ҳоло натиҷаи назорат сабт нашудааст.</div>';return}
+ $('observationList').innerHTML=data.map(o=>{let band=o.total_score>=90?'Аъло':o.total_score>=75?'Хуб':o.total_score>=60?'Қаноатбахш':'Ғайриқаноатбахш';return `<div class="card"><div class="row"><b>${esc(o.teachers?.full_name||'Омӯзгор')}</b><span class="pill ${o.total_score>=75?'ok':o.total_score>=60?'warn':'bad'}">${Number(o.total_score).toFixed(1)} / 100 · ${band}</span></div><div class="meta">${esc(o.observation_date)} · ${o.observation_type==='planned'?'Нақшавӣ':'Ғайринақшавӣ'}</div><div class="muted">${esc(o.subjects?.name||'')} · ${esc(o.study_groups?.name||'')} · ${o.lesson_type==='theory'?'Назариявӣ':o.lesson_type==='practical'?'Амалӣ':'Таълими истеҳсолӣ'}</div><details style="margin-top:10px"><summary>Дидани меъёрҳои арзёбӣ</summary>${(o.observation_scores||[]).map(x=>`<div class="row" style="padding:5px 0"><span>${esc(x.criterion_name)}</span><b>${x.score}/${x.max_score}</b></div>`).join('')}${o.conclusion?'<p>'+esc(o.conclusion)+'</p>':''}</details></div>`}).join('');
+}
+async function saveObservation(){
+ if(!canEdit())return;const scores=OBS_CRITERIA.map(([code,name,max])=>({criterion_code:code,criterion_name:name,max_score:max,score:Number($('score-'+code).value)}));
+ for(let x of scores){if(!Number.isFinite(x.score)||x.score<0||x.score>x.max_score){alert('Холи воридшуда нодуруст аст: '+x.criterion_name);return}}
+ const total=scores.reduce((a,x)=>a+x.score,0);const payload={observation_date:$('obsDate').value,observation_type:$('obsKind').value,teacher_id:$('obsTeacher').value,subject_id:$('obsSubject').value,group_id:$('obsGroup').value,lesson_type:$('obsLessonType').value,lesson_topic:$('obsTopic').value.trim(),inspector_id:user.id,total_score:total,strengths:$('obsStrengths').value.trim(),conclusion:$('obsConclusion').value.trim(),status:'completed'};
+ const {data,error}=await sb.from('lesson_observations').insert(payload).select('id').single();if(error){alert('Хатои сабти назорат: '+error.message);return}
+ const scoreRows=scores.map(x=>({...x,observation_id:data.id}));const ins=await sb.from('observation_scores').insert(scoreRows);if(ins.error){alert('Назорат сабт шуд, аммо холҳо сабт нашуданд: '+ins.error.message+' ID: '+data.id);return}
+ const deficiency=$('obsDeficiency').value.trim(),recommendation=$('obsRecommendation').value.trim();if(deficiency&&recommendation){const rec=await sb.from('observation_recommendations').insert({observation_id:data.id,deficiency,recommendation,responsible_user_id:user.id,due_date:$('obsDue').value||null});if(rec.error)alert('Назорат ва холҳо сабт шуданд, аммо тавсия сабт нашуд: '+rec.error.message)}
+ alert('Натиҷаи назорат сабт шуд. Ҳамагӣ: '+total+' хол.');await renderObservations();
+}
+function renderReports(){let month=new Date().toISOString().slice(0,7),R=records.filter(r=>r.lesson_date.startsWith(month)),ok=R.filter(r=>r.attendance==='present').length,late=R.filter(r=>r.attendance==='late'),abs=R.filter(r=>r.attendance==='absent'),pres=R.filter(r=>r.presentation);let h=pageHead('reports')+`<div class="grid stats"><div class="stat s-total"><span class="si">${ic('total')}</span><b>${ok+late.length}</b><small>Проведено уроков</small></div><div class="stat s-ok"><span class="si">${ic('ok')}</span><b>${ok}</b><small>Вовремя</small></div><div class="stat s-late"><span class="si">${ic('late')}</span><b>${late.length}</b><small>Опозданий</small></div><div class="stat s-abs"><span class="si">${ic('absent')}</span><b>${abs.length}</b><small>Не проведено</small></div><div class="stat s-pres"><span class="si">${ic('pres')}</span><b>${pres.length}</b><small>С презентацией</small></div></div><h2 class="sec-title">По преподавателям</h2>`;let map={};R.forEach(r=>{let t=teachers.find(x=>x.id===r.teacher_id)?.full_name||'—';map[t]??={n:0,late:0,mins:0,pres:0};map[t].n++;if(r.attendance==='late'){map[t].late++;map[t].mins+=r.late_minutes||0}if(r.presentation)map[t].pres++});h+='<div class="cards">';Object.entries(map).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,x])=>h+=`<div class="card tcard"><div class="tc-head"><span class="avatar">${esc(initials(n))}</span><div class="tc-name"><b>${esc(n)}</b><span class="meta">${x.n} уроков</span></div></div><div class="tc-stats"><span>Опозданий: <b>${x.late}</b></span><span>Минут: <b>${x.mins}</b></span><span>Презентаций: <b>${x.pres}</b></span></div></div>`);h+='</div>';$('content').innerHTML=h}
+function renderCatalog(){let h=pageHead('catalog')+'<div class="note">Справочники доступны для изменения администраторам и операторам. Архивирование реализовано через отключение записи.</div>'+(isAdmin()?'<button class="btn primary btn-block" id="seedData">'+ic('download')+'Загрузить исходные списки и расписание</button>':'');[['teachers','Преподаватели',teachers,'full_name'],['subjects','Предметы',subjects,'name'],['study_groups','Группы',groups,'name']].forEach(([table,title,arr,field])=>{h+=`<div class="card section"><div class="sec-head"><span class="ph-icon sm">${ic(table)}</span><h2>${title}</h2><span class="count">${arr.length}</span></div>${canEdit()?`<div class="add-row"><input id="new-${table}" placeholder="Добавить"><button class="btn primary" data-add="${table}">${ic('plus')}Добавить</button></div>`:''}<div class="list">`;arr.forEach(x=>h+=`<div class="item${x.is_active===false?' archived':''}"><span class="item-name">${esc(x[field])}</span>${canEdit()?`<div class="item-actions"><button class="btn sm" data-edit="${table}" data-id="${x.id}" data-value="${esc(x[field])}">${ic('edit')}Изменить</button><button class="btn sm danger" data-archive="${table}" data-id="${x.id}">${ic('archive')}${x.is_active===false?'В архиве':'В архив'}</button></div>`:''}</div>`);h+='</div></div>'});$('content').innerHTML=h}
+function renderSchedule(){let h=pageHead('schedule')+'<div class="note">Добавляйте расписание по дням недели, номеру урока, группе, преподавателю и предмету. Индексы дней: понедельник 0 — воскресенье 6.</div>';if(canEdit())h+='<div class="card"><div class="form-grid"><div class="field"><label>День недели</label><select id="wd"><option value="0">Понедельник</option><option value="1">Вторник</option><option value="2">Среда</option><option value="3">Четверг</option><option value="4">Пятница</option><option value="5">Суббота</option><option value="6">Воскресенье</option></select></div><div class="field"><label>Номер урока</label><select id="period">'+[1,2,3,4,5,6,7].map(x=>`<option>${x}</option>`).join('')+'</select></div><div class="field"><label>Группа</label><select id="sg">'+groups.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')+'</select></div><div class="field"><label>Преподаватель</label><select id="st">'+teachers.map(x=>`<option value="${x.id}">${esc(x.full_name)}</option>`).join('')+'</select></div><div class="field"><label>Предмет</label><select id="ss">'+subjects.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')+'</select></div></div><button class="btn primary btn-block" id="addSchedule">'+ic('save')+'Сохранить урок в расписании</button></div>';h+='<h2 class="sec-title">Текущее расписание</h2>';const DS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],DF=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],byDay=new Map();schedule.forEach(s=>{if(!byDay.has(s.weekday))byDay.set(s.weekday,[]);byDay.get(s.weekday).push(s)});byDay.forEach((list,wd)=>{h+=`<div class="card day"><div class="day-head"><span class="day-badge">${DS[wd]??''}</span><b>${DF[wd]??''}</b><span class="count">${list.length}</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Урок</th><th>Группа</th><th>Преподаватель</th><th>Предмет</th></tr></thead><tbody>`+list.map(s=>`<tr><td><span class="lnum">${DS[s.weekday]??''} · урок ${s.lesson_number}</span></td><td data-l="Группа">${esc(s.study_groups?.name||'')}</td><td data-l="Преподаватель">${esc(s.teachers?.full_name||'')}</td><td data-l="Предмет">${esc(s.subjects?.name||'')}</td></tr>`).join('')+'</tbody></table></div></div>'});$('content').innerHTML=h;if($('addSchedule'))$('addSchedule').onclick=async()=>{let row={weekday:+$('wd').value,lesson_number:+$('period').value,group_id:$('sg').value,teacher_id:$('st').value,subject_id:$('ss').value};let {error}=await sb.from('schedule_entries').upsert(row,{onConflict:'weekday,lesson_number,group_id'});if(error)alert(error.message);else{await loadAll();renderSchedule()}}}
+$('content').addEventListener('click',async e=>{if(e.target.closest('#saveObservation')){await saveObservation();return}if(e.target.closest('#saveTeacherMap')){if(!isAdmin())return;let pid=$('mapProfile').value,tid=$('mapTeacher').value;if(!pid)return alert('Ҳисоби истифодабарандаро интихоб кунед');let {error}=await sb.from('teacher_profiles').upsert({profile_id:pid,teacher_id:tid},{onConflict:'profile_id'});if(error)alert(error.message);else{alert('Ҳисоб бо омӯзгор пайваст шуд');await loadTeacherMappings()}return}if(e.target.closest('#seedData')){await seed();return}let a=e.target.closest('[data-add]');if(a){let table=a.dataset.add,field=table==='teachers'?'full_name':'name',value=$('new-'+table).value.trim();if(!value)return;let {error}=await sb.from(table).insert({[field]:value});if(error)alert(error.message);else{await loadAll();renderCatalog()}return}let ed=e.target.closest('[data-edit]');if(ed){let table=ed.dataset.edit,field=table==='teachers'?'full_name':'name',value=prompt('Новое название',ed.dataset.value);if(value===null||!value.trim())return;let {error}=await sb.from(table).update({[field]:value.trim()}).eq('id',ed.dataset.id);if(error)alert(error.message);else{await loadAll();renderCatalog()}return}let ar=e.target.closest('[data-archive]');if(ar){if(!confirm('Переместить запись в архив?'))return;let {error}=await sb.from(ar.dataset.archive).update({is_active:false}).eq('id',ar.dataset.id);if(error)alert(error.message);else{await loadAll();renderCatalog()}}});
+</script></body></html>

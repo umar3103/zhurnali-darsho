@@ -305,6 +305,16 @@ label.check{display:flex;align-items:center;gap:10px;color:var(--ink2);font-weig
 .q-stat span{font-size:12px;color:var(--mute)}
 .q-template-row{padding:10px 0;border-bottom:1px solid var(--line2)}
 .q-template-row:last-child{border-bottom:0}
+
+.q-day{border-top:5px solid var(--teal);overflow:hidden}
+.q-day:nth-of-type(3n){border-top-color:#d48a43}.q-day:nth-of-type(3n+1){border-top-color:#639c78}
+.q-day h3{margin:0 0 8px;font-size:16px}.q-day ul,.q-agenda{padding-left:20px;margin:8px 0}.q-day li,.q-agenda li{margin:6px 0}
+.q-doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.q-meeting-plan{border-left:4px solid var(--teal)}.q-meeting-plan h3{margin:0 0 6px;font-size:16px}
+.q-rules{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.q-rules li{margin:6px 0}.q-edit-area{min-height:150px}
+@media(max-width:600px){.q-doc-grid{grid-template-columns:1fr}}
+.q-stage-list{display:grid;gap:9px;margin-top:12px}.q-stage-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px, .9fr);gap:10px;align-items:center;padding:10px;border:1px solid var(--line2);border-radius:10px;background:var(--soft)}.q-stage-row small{display:block;color:var(--mute);font-size:12px;margin-top:4px}.q-stage-controls{display:grid;grid-template-columns:72px minmax(0,1fr);gap:7px}.q-stage-controls input,.q-stage-controls select{min-width:0}.q-stage-results{padding-left:22px}.q-stage-results li{margin:7px 0}.q-stage-results small{display:block;color:var(--mute)}@media(max-width:520px){.q-stage-row{grid-template-columns:1fr}.q-stage-controls{grid-template-columns:82px minmax(0,1fr)}}
 @media(max-width:520px){.q-form{grid-template-columns:1fr}.q-form .wide{grid-column:auto}.q-item{gap:8px}.q-done{padding:7px 8px}.tabs .tl .tg{font-size:10.5px}}
 
 </style></head>
@@ -422,14 +432,39 @@ const Q_STAGES=[
 const qWeekStart=(d)=>{let x=new Date(d.getFullYear(),d.getMonth(),d.getDate());let wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const qDate=(s)=>new Date(s+'T12:00:00');
 const qEsc=esc;
+const Q_DAY_PLAN=[
+ {weekday:0,title:'Рӯзи мониторинг ва назорат',tasks:['Тафтиши ҳузур ва интизоми омӯзгорон дар дарсҳои аввал.','Санҷиши ҷӯраҳоли синфӣ ва журнали электронии бақайдгирии ҳузур.','Назорати сифати дарсҳои амалӣ ва назариявӣ.','Қабули ҳисоботи кӯтоҳи омӯзгорон оид ба ҳолати синфхонаҳо ва таҷҳизот.','Муошират бо роҳбарони синфҳо барои муайян кардани масъалаҳои фаврӣ.','Омодасозии нақшаи ҳафтавӣ.']},
+ {weekday:1,title:'Таҳлил, омӯзиш ва ҷаласаҳо',tasks:['Таҳлили сифати гузариши дарсҳо (аз рӯйи санҷиши рӯзи душанбе).','Таҳлили фаъолияти ҳафтаи гузашта ва таҳияи хулоса.','Ташкили дарсҳои кушод, рӯйнамоҳо, семинарҳои методӣ.','Кор бо омӯзгорони ҷавон (кӯмак, тавсия, дарснамоҳо).','Таҳия ва баррасии нақшаи чорабиниҳои таълимӣ.']},
+ {weekday:2,title:'Рӯзи кор бо ҳуҷҷатгузорӣ ва ҳисобот',tasks:['Санҷиши пурраи ҳуҷҷатгузорӣ: нақшаи таълим, супоришномаҳо, амрҳо, протоколҳои ҷаласа, ҳисоботҳои ҳафтаина ва моҳона.','Коркарди маълумоти таҳлилӣ: ҳозиршавии омӯзгорон, ҳозиршавии хонандагон, сифати таълим ва иҷрои нақшаи дарсӣ.','Ҷаласа бо роҳбарияти литсей.','Таъмини ҳамоҳангии равандҳои таълимӣ.']},
+ {weekday:3,title:'Назорати дохилии таълим',tasks:['Гузаронидани тафтиши сарироҳии дарсҳо.','Назорати фаннӣ: сифати фаҳмондани мавод, услуби педагогӣ, истифодаи ТИ ва презентатсияҳо.','Санҷиши дафтари кори тарбия ва дафтари кор бо волидон.','Муошират бо омӯзгороне, ки камбудӣ доранд.','Омодасозии нақшаи семинарҳо ва тренингҳо.']},
+ {weekday:4,title:'Хулосабарорӣ ва таҳияи ҳуҷҷатҳо',tasks:['Хулосаи умумии ҳафта: даромадани омӯзгорон, риояи реҷаи таҳсил ва сифати гузариши дарсҳо.','Гузоришҳои роҳбарони синфҳо, гузоришҳои омӯзгорон.','Ташкили ҷаласаи методӣ ва педагогӣ (агар масъала бошад).','Ташкили корҳои тарбиявӣ ва омодагӣ ба чорабиниҳои ҳафтаи оянда.','Омодасозии ҳисобот ба директор.']},
+ {weekday:5,title:'Рӯзи қабули муроҷиатҳо ва корҳои иловагӣ',tasks:['Кор бо волидон: қабул, тавсия, ҳамкорӣ.','Ҷаласа бо роҳбарони синфҳо.','Кор бо хонандагони қафомонда.','Тартиб додани ҳуҷҷатҳо барои комиссияҳо.','Санҷиши синфхонаҳо ва лабораторияҳо.']},
+ {weekday:6,title:'Рӯзи истироҳат / Корҳои дуркорӣ',tasks:['Омода кардани ҳисоботи моҳона.','Таҳияи нақшаи кори ҳафтаи нав.','Гузоштани супоришҳо ба омӯзгорон.']}
+];
+const Q_MEETING_PLAN=[
+ {weekday:0,time:'14:00',title:'Ҷаласаи «Ҳадаф ва самт»',goal:'Муайян кардани самт ва ҳадафҳои ҳафта',agenda:['1–2 масъалаи калидии ҳафта','Муайян кардани мушкилоти асосӣ','Тақсими супоришҳо','Муайян кардани масъул ва муҳлат'],advice:'Танҳо масъалаҳое ворид шаванд, ки ба сифати таълим таъсир доранд. Ҷаласа ҷои баҳс нест — ҷои қарор аст.'},
+ {weekday:2,time:'14:00',title:'Ҷаласаи «Таҳлил ва ислоҳ»',goal:'Назорати иҷро ва ислоҳи камбудиҳо',agenda:['Гузориши кӯтоҳи масъулон','Чӣ иҷро шуд / чӣ иҷро нашуд','Сабабҳои мушкил','Қарорҳои фаврӣ'],advice:'Айбҷӯӣ манъ аст. Савол диҳед, то корманд худаш ба хулоса ояд.'},
+ {weekday:4,time:'14:00',title:'Ҷаласаи «Натиҷа ва масъулият»',goal:'Ҷамъбасти ҳафта ва тақсими масъулият',agenda:['Ҳисобот бо рақам ва далел','Натиҷаҳои воқеӣ','Таҷрибаи хуб','Самти ҳафтаи оянда'],advice:'Ҳар ҳафта бояд як дарси идоракунӣ дода шавад. Натиҷа сабт карда шавад.'}
+];
+const Q_DAYS_FULL=['Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе','Якшанбе'];
+const Q_LESSON_STAGES=[
+ {title:'Лаҳзаи ташкилӣ',minutes:2,focus:'Омодагии хонандагон, ҳозиршавӣ ва муҳити корӣ.'},
+ {title:'Санҷиши вазифаи хонагӣ',minutes:5,focus:'Санҷиши иҷро ва фаҳмиши вазифаи хонагӣ.'},
+ {title:'Пурсиши мавзӯи гузашта',minutes:5,focus:'Муайян кардани сатҳи азхудкунии мавзӯи гузашта.'},
+ {title:'Эълони мавзӯъ ва мақсади дарс',minutes:3,focus:'Фаҳмо пешниҳод шудани мавзӯъ, мақсад ва натиҷаҳои интизоршаванда.'},
+ {title:'Баёни мавзӯи нав',minutes:15,focus:'Дурустӣ, пайдарпайӣ ва фаҳмо будани шарҳи маводи нав.'},
+ {title:'Мустаҳкамкунии мавзӯи нав',minutes:8,focus:'Машқ, саволу ҷавоб ва санҷиши фаҳмиши хонандагон.'},
+ {title:'Ҷамъбасти дарс ва баҳогузорӣ',minutes:5,focus:'Ҷамъбасти натиҷаҳо ва баҳогузории асоснок.'},
+ {title:'Супориши вазифаи хонагӣ',minutes:2,focus:'Фаҳмо ва дақиқ додани вазифаи хонагӣ.'}
+];
 async function qLoad(){let r=await sb.from('quality_records').select('*').order('created_at');if(r.error)return r.error;qualityRows=r.data||[];return null}
 const qBy=(kind)=>qualityRows.filter(x=>x.kind===kind);
 async function qInsert(kind,data){if(!canEdit())return alert('Барои тағйир додан иҷозат надоред.');let r=await sb.from('quality_records').insert({kind,data,created_by:user.id}).select().single();if(r.error){alert(r.error.message);return null}qualityRows.push(r.data);return r.data}
 async function qUpdate(id,kind,data){if(!canEdit())return;let r=await sb.from('quality_records').update({kind,data,updated_at:new Date().toISOString()}).eq('id',id).select().single();if(r.error){alert(r.error.message);return}let ix=qualityRows.findIndex(x=>x.id===id);if(ix>=0)qualityRows[ix]=r.data;return r.data}
 async function qDelete(id){if(!canEdit()||!confirm('Ин сабтро нест кардан мехоҳед?'))return;let r=await sb.from('quality_records').delete().eq('id',id);if(r.error){alert(r.error.message);return}qualityRows=qualityRows.filter(x=>x.id!==id);qRenderBody()}
 async function qEnsureDefaults(){
- let templates=qBy('weekly_template');
- if(!templates.length){for(const d of Q_DEFAULTS)await qInsert('weekly_template',d);templates=qBy('weekly_template')}
+ let templates=qBy('weekly_template').filter(x=>x.data.section!=='daily_plan');
+ if(!templates.length){for(const d of Q_DEFAULTS)await qInsert('weekly_template',d);templates=qBy('weekly_template').filter(x=>x.data.section!=='daily_plan')}
  if(!qualityWeek)qualityWeek=qWeekStart(new Date());
  let weekRows=qBy('weekly_check').filter(x=>x.data.week_start===qualityWeek);
  if(!weekRows.length){for(const t of templates)await qInsert('weekly_check',{week_start:qualityWeek,template_id:t.id,weekday:t.data.weekday,title:t.data.title,detail:t.data.detail,done:false,note:''})}
@@ -441,12 +476,16 @@ async function renderQuality(){
 }
 function qRenderBody(){
  let h=pageHead('quality')+`<div class="q-subnav">
- <button data-q-view="weekly" class="${qualityView==='weekly'?'on':''}">Нақшаи ҳафтаина</button>
+ <button data-q-view="weekly" class="${qualityView==='weekly'?'on':''}">Назорати ҳафта</button>
+ <button data-q-view="dayplan" class="${qualityView==='dayplan'?'on':''}">Нақшаи 7-рӯза</button>
+ <button data-q-view="system" class="${qualityView==='system'?'on':''}">Идоракунии шуъба</button>
  <button data-q-view="meetings" class="${qualityView==='meetings'?'on':''}">Ҷаласаҳо</button>
  <button data-q-view="observations" class="${qualityView==='observations'?'on':''}">Таҳлили дарс</button>
  <button data-q-view="summary" class="${qualityView==='summary'?'on':''}">Ҳисоботи ҳафта</button>
  </div>`;
  if(qualityView==='weekly')h+=qWeeklyHtml();
+ if(qualityView==='dayplan')h+=qDayPlanHtml();
+ if(qualityView==='system')h+=qSystemMeetingsHtml();
  if(qualityView==='meetings')h+=qMeetingsHtml();
  if(qualityView==='observations')h+=qObservationsHtml();
  if(qualityView==='summary')h+=qSummaryHtml();
@@ -454,7 +493,7 @@ function qRenderBody(){
 }
 function qWeeklyHtml(){
  let rows=qBy('weekly_check').filter(x=>x.data.week_start===qualityWeek).sort((a,b)=>a.data.weekday-b.data.weekday);
- let templates=qBy('weekly_template').sort((a,b)=>a.data.weekday-b.data.weekday);
+ let templates=qBy('weekly_template').filter(x=>x.data.section!=='daily_plan').sort((a,b)=>a.data.weekday-b.data.weekday);
  let done=rows.filter(x=>x.data.done).length;
  let h=`<div class="card"><div class="row"><div><b>Нақшаи ҳафтаинаи назорат</b><div class="muted">Ҳафта аз рӯзи душанбе оғоз мешавад</div></div><span class="pill ${done===rows.length?'ok':'warn'}">${done}/${rows.length} иҷро шуд</span></div><div class="row" style="margin-top:12px"><div class="field"><label>Санаи ҳафта</label><input type="date" id="qWeekDate" value="${qualityWeek}"></div><button class="btn sm" id="qLoadWeek" style="flex:0 0 auto;margin-top:20px">Кушодан</button></div></div>`;
  rows.forEach((r,i)=>{let d=r.data;h+=`<div class="card"><div class="q-item"><span class="q-num">${i+1}</span><div class="q-item-main"><b>${Q_DAYS[d.weekday]||''} — ${qEsc(d.title)}</b><small>${qEsc(d.detail||'')}</small>${d.note?`<small><b>Эзоҳ:</b> ${qEsc(d.note)}</small>`:''}</div><button class="q-done ${d.done?'done':''}" data-q-done="${r.id}">${d.done?'Иҷро шуд':'Иҷро шуд?'}</button></div>${canEdit()?`<div class="row"><button class="btn sm" data-q-note="${r.id}">Эзоҳ / тағйир</button></div>`:''}</div>`});
@@ -464,8 +503,21 @@ function qWeeklyHtml(){
  h+=`<div class="note">Нақшаи асосӣ доимӣ мемонад. Иҷро ва эзоҳи ҳар ҳафта алоҳида сабт мешаванд.</div>`;
  return h;
 }
+function qDayPlanHtml(){
+ const saved=qBy('weekly_template').filter(x=>x.data.section==='daily_plan');
+ const rows=Q_DAY_PLAN.map(base=>({base,record:saved.find(x=>x.data.weekday===base.weekday),data:saved.find(x=>x.data.weekday===base.weekday)?.data||base}));
+ let h=`<div class="card"><div class="row"><div><b>Нақшаи ҳафтаинаи фаъолияти муовини директор оид ба таълим</b><div class="muted">Нақшаи доимӣ барои 7 рӯзи ҳафта · мувофиқи ҳуҷҷати пешниҳодшуда</div></div><button class="btn sm" onclick="window.print()">Чопи нақша</button></div></div>`;
+ rows.forEach(({base,record,data})=>{let tasks=Array.isArray(data.tasks)?data.tasks:base.tasks;h+=`<div class="card q-day"><div class="row"><h3>${Q_DAYS_FULL[base.weekday]} — ${qEsc(data.title||base.title)}</h3><span class="pill">${tasks.length} вазифа</span></div><ul>${tasks.map(t=>`<li>${qEsc(t)}</li>`).join('')}</ul>${canEdit()?`<details><summary style="cursor:pointer;font-weight:700;color:var(--teal)">Таҳрири ин рӯз</summary><label>Номи рӯз</label><input id="qdp-title-${base.weekday}" value="${qEsc(data.title||base.title)}"><label>Вазифаҳо (ҳар вазифа дар сатри алоҳида)</label><textarea class="q-edit-area" id="qdp-tasks-${base.weekday}">${qEsc(tasks.join('\n'))}</textarea><button class="btn primary btn-block" data-q-day-save="${base.weekday}" data-q-record="${record?.id||''}">Нигоҳ доштани тағйирот</button></details>`:''}</div>`});
+ h+=`<div class="note">Нақшаи асосӣ доимӣ аст. Тағйир додани вазифаҳо ба нусхаи нақшаи доимӣ таъсир мерасонад; маълумоти ҳафтаҳои қаблан сабтшуда нигоҳ дошта мешавад.</div>`;return h;
+}
+function qSystemMeetingsHtml(){
+ const saved=qBy('meeting').filter(x=>x.data.system_schedule);
+ let h=`<div class="card"><div class="row"><div><b>Низоми идоракунии шӯъбаи таълим</b><div class="muted">Ҷаласаҳои доимии ҳафтаина · кабинети муовини директор оид ба таълим</div></div><button class="btn sm" onclick="window.print()">Чопи низом</button></div><p class="muted">Ҷаласаҳо тибқи ҷадвали тасдиқшудаи дохилӣ баргузор мегарданд.</p></div><div class="q-doc-grid">`;
+ Q_MEETING_PLAN.forEach((base)=>{let rec=saved.find(x=>x.data.weekday===base.weekday),d=rec?.data||base;h+=`<div class="card q-meeting-plan"><h3>${Q_DAYS_FULL[base.weekday]} · ${qEsc(d.time||base.time)}</h3><b>${qEsc(d.title||base.title)}</b><p><b>Мақсад:</b> ${qEsc(d.goal||base.goal)}</p><b>Мундариҷаи асосӣ</b><ol class="q-agenda">${(d.agenda||base.agenda).map(x=>`<li>${qEsc(x)}</li>`).join('')}</ol><p class="muted"><b>Маслиҳати касбӣ:</b> ${qEsc(d.advice||base.advice)}</p>${canEdit()?`<details><summary style="cursor:pointer;font-weight:700;color:var(--teal)">Таҳрири ҷаласа</summary><label>Вақт</label><input id="qsm-time-${base.weekday}" type="time" value="${qEsc(d.time||base.time)}"><label>Номи ҷаласа</label><input id="qsm-title-${base.weekday}" value="${qEsc(d.title||base.title)}"><label>Мақсад</label><textarea id="qsm-goal-${base.weekday}">${qEsc(d.goal||base.goal)}</textarea><label>Мундариҷа (ҳар масъала дар сатри алоҳида)</label><textarea id="qsm-agenda-${base.weekday}" class="q-edit-area">${qEsc((d.agenda||base.agenda).join('\n'))}</textarea><label>Маслиҳати касбӣ</label><textarea id="qsm-advice-${base.weekday}">${qEsc(d.advice||base.advice)}</textarea><button class="btn primary btn-block" data-q-system-save="${base.weekday}" data-q-record="${rec?.id||''}">Нигоҳ доштани тағйирот</button></details>`:''}</div>`});
+ h+=`</div><div class="card"><b>Қоидаҳои ҳатмӣ барои ҳамаи ҷаласаҳо</b><ol class="q-rules"><li>Ҳар супориш — фақат як масъул.</li><li>Ҳар супориш — муҳлати дақиқ.</li><li>Ҳар қарор — сабт мешавад.</li><li>Дар ҷаласаи навбатӣ — пурсиши ҳатмӣ.</li><li>Кам сухан, зиёд амал.</li></ol><div class="note"><b>Намунаи супориш:</b> Мақсад: баланд бардоштани давомот. Амал: кор бо гурӯҳҳои дорои давомоти паст. Масъул: __________. Муҳлат: то рӯзи ҷумъа. Ченак: давомот на камтар аз ___%.</div></div>`;return h;
+}
 function qMeetingsHtml(){
- let meetings=qBy('meeting').sort((a,b)=>(a.data.date||'').localeCompare(b.data.date||'')||(a.data.time||'').localeCompare(b.data.time||''));
+ let meetings=qBy('meeting').filter(x=>!x.data.system_schedule).sort((a,b)=>(a.data.date||'').localeCompare(b.data.date||'')||(a.data.time||'').localeCompare(b.data.time||''));
  let h=`<div class="card"><b>Илова кардани ҷаласаи корӣ</b>`;
  if(canEdit())h+=`<div class="q-form">
  <div class="field"><label>Бахш / воҳиди сохторӣ</label><input id="qm-dept" placeholder="Масалан: Бахши таълим"></div>
@@ -491,6 +543,7 @@ function qObservationsHtml(){
  <div class="field"><label>Гурӯҳ</label><select id="qo-group"><option value="">Интихоб кунед</option>${groups.map(g=>`<option value="${g.id}">${qEsc(g.name)}</option>`).join('')}</select></div>
  <div class="field"><label>Мавзӯъ / фан</label><input id="qo-subject" placeholder="Номи фан ё мавзӯъ"></div>
  <div class="field"><label>Натиҷаи дарс</label><select id="qo-result"><option value="Хуб">Хуб</option><option value="Қаноатбахш">Қаноатбахш</option><option value="Нокифоя">Нокифоя</option></select></div>
+ <div class="field wide"><details class="card" open><summary style="cursor:pointer;font-weight:700">8 марҳилаи гузаронидани дарс · 45 дақиқа</summary><p class="muted">Ҳар марҳиларо аз рӯйи мушоҳида баҳо диҳед: 1 — нокифоя, 2 — заиф, 3 — қаноатбахш, 4 — хуб, 5 — аъло. Эзоҳ ихтиёрӣ аст.</p><div class="q-stage-list">${Q_LESSON_STAGES.map((st,i)=>`<div class="q-stage-row"><div><b>${i+1}. ${qEsc(st.title)}</b><small>${st.minutes} дақ. · ${qEsc(st.focus)}</small></div><div class="q-stage-controls"><select id="qo-stage-rate-${i}" aria-label="Баҳои марҳилаи ${i+1}"><option value="">Баҳо</option>${[1,2,3,4,5].map(n=>`<option value="${n}">${n}</option>`).join('')}</select><input id="qo-stage-note-${i}" placeholder="Эзоҳ (ихтиёрӣ)"></div></div>`).join('')}</div></details></div>
  <div class="field wide"><label>Ҷиҳатҳои мусбат</label><textarea id="qo-good" rows="2"></textarea></div>
  <div class="field wide"><label>Камбудиҳо</label><textarea id="qo-weak" rows="2"></textarea></div>
  <div class="field wide"><label>Пешниҳод ва муҳлати бартарафсозӣ</label><textarea id="qo-action" rows="2"></textarea></div>
@@ -498,12 +551,12 @@ function qObservationsHtml(){
  else h+=`<p class="muted">Барои сабти таҳлил иҷозати оператор ё администратор лозим аст.</p>`;
  h+=`</div><h2 class="sec-title">Таҳлилҳои сабтшуда</h2>`;
  if(!obs.length)h+=`<div class="empty">Ҳоло натиҷаи таҳлил сабт нашудааст.</div>`;
- obs.forEach(o=>{let d=o.data,teacher=teachers.find(t=>t.id===d.teacher_id),group=groups.find(g=>g.id===d.group_id);h+=`<div class="card"><div class="row"><b>${qEsc(teacher?.full_name||d.teacher_name||'Омӯзгор')}</b><span class="pill">${qEsc(d.result)} · ${qEsc(d.date)}</span></div><p class="muted">${qEsc(group?.name||d.group_name||'')} · ${qEsc(d.subject||'')}</p><p><b>Ҷиҳатҳои мусбат:</b> ${qEsc(d.good||'—')}</p><p><b>Камбудиҳо:</b> ${qEsc(d.weak||'—')}</p><p><b>Пешниҳод:</b> ${qEsc(d.action||'—')}</p>${canEdit()?`<button class="btn sm danger" data-q-delete="${o.id}">Нест кардан</button>`:''}</div>`});
+ obs.forEach(o=>{let d=o.data,teacher=teachers.find(t=>t.id===d.teacher_id),group=groups.find(g=>g.id===d.group_id);h+=`<div class="card"><div class="row"><b>${qEsc(teacher?.full_name||d.teacher_name||'Омӯзгор')}</b><span class="pill">${qEsc(d.result)} · ${qEsc(d.date)}</span></div><p class="muted">${qEsc(group?.name||d.group_name||'')} · ${qEsc(d.subject||'')}</p><p><b>Ҷиҳатҳои мусбат:</b> ${qEsc(d.good||'—')}</p><p><b>Камбудиҳо:</b> ${qEsc(d.weak||'—')}</p><p><b>Пешниҳод:</b> ${qEsc(d.action||'—')}</p>${Array.isArray(d.stages)?`<details><summary style="cursor:pointer;font-weight:700">Натиҷаи 8 марҳилаи дарс</summary><ol class="q-stage-results">${d.stages.map((st,i)=>`<li><b>${qEsc(st.title||Q_LESSON_STAGES[i]?.title||'Марҳила')}</b> — ${st.rating?`Баҳо: ${st.rating}/5`:'Баҳо дода нашудааст'}${st.note?`<small>${qEsc(st.note)}</small>`:''}</li>`).join('')}</ol><p><b>Баҳои миёна:</b> ${d.stages.filter(x=>Number(x.rating)>0).length? (d.stages.reduce((a,x)=>a+(Number(x.rating)||0),0)/d.stages.filter(x=>Number(x.rating)>0).length).toFixed(2)+'/5':'—'}</p></details>`:''}${canEdit()?`<button class="btn sm danger" data-q-delete="${o.id}">Нест кардан</button>`:''}</div>`});
  return h;
 }
 function qSummaryHtml(){
  let start=qualityWeek,end=new Date(qDate(start));end.setDate(end.getDate()+6);let endS=end.getFullYear()+'-'+String(end.getMonth()+1).padStart(2,'0')+'-'+String(end.getDate()).padStart(2,'0');
- let checks=qBy('weekly_check').filter(x=>x.data.week_start===start),meetings=qBy('meeting').filter(x=>x.data.date>=start&&x.data.date<=endS),obs=qBy('observation').filter(x=>x.data.date>=start&&x.data.date<=endS);
+ let checks=qBy('weekly_check').filter(x=>x.data.week_start===start),meetings=qBy('meeting').filter(x=>!x.data.system_schedule&&x.data.date>=start&&x.data.date<=endS),obs=qBy('observation').filter(x=>x.data.date>=start&&x.data.date<=endS);
  let completed=checks.filter(x=>x.data.done).length,issues=obs.filter(x=>x.data.weak&&x.data.weak.trim()).length;
  return `<div class="card"><b>Ҳисоботи ҷамъбастии ҳафта</b><p class="muted">${start} — ${endS}</p><div class="grid"><div class="q-stat"><b>${checks.length}</b><span>Самтҳои нақша</span></div><div class="q-stat"><b>${completed}</b><span>Самтҳои иҷрошуда</span></div><div class="q-stat"><b>${meetings.length}</b><span>Ҷаласаҳо</span></div><div class="q-stat"><b>${obs.length}</b><span>Дарсҳои таҳлилшуда</span></div><div class="q-stat"><b>${issues}</b><span>Таҳлил бо камбудӣ</span></div><div class="q-stat"><b>${checks.length-completed}</b><span>Самтҳои боқимонда</span></div></div></div><div class="card"><b>Хулосаи ҳафта</b><p>Нақша: ${completed} аз ${checks.length} самт иҷро шуд.</p><p>Ҷаласаҳои корӣ: ${meetings.length}.</p><p>Дарсҳои таҳлилшуда: ${obs.length}.</p><p>Камбудиҳои қайдшуда: ${issues}.</p><button class="btn sm" onclick="window.print()">Чопи ҳисобот</button></div>`;
 }
@@ -514,8 +567,10 @@ function qBind(){
  document.querySelectorAll('[data-q-note]').forEach(b=>b.onclick=async()=>{let r=qualityRows.find(x=>x.id===b.dataset.qNote);if(!r)return;let note=prompt('Эзоҳ ё натиҷаи назоратро нависед:',r.data.note||'');if(note===null)return;await qUpdate(r.id,r.kind,{...r.data,note});qRenderBody()});
  document.querySelectorAll('[data-q-template-save]').forEach(b=>b.onclick=async()=>{let r=qualityRows.find(x=>x.id===b.dataset.qTemplateSave);if(!r)return;let title=$('qt-title-'+r.id).value.trim(),detail=$('qt-detail-'+r.id).value.trim();if(!title)return alert('Самти назоратро ворид кунед.');await qUpdate(r.id,r.kind,{...r.data,title,detail});alert('Нақшаи асосӣ нав карда шуд.');qRenderBody()});
  document.querySelectorAll('[data-q-delete]').forEach(b=>b.onclick=()=>qDelete(b.dataset.qDelete));
+ document.querySelectorAll('[data-q-day-save]').forEach(b=>b.onclick=async()=>{let wd=+b.dataset.qDaySave,title=$('qdp-title-'+wd).value.trim(),tasks=$('qdp-tasks-'+wd).value.split('\n').map(x=>x.trim()).filter(Boolean);if(!title||!tasks.length)return alert('Номи рӯз ва ҳадди ақал як вазифаро ворид кунед.');let data={section:'daily_plan',weekday:wd,title,tasks};if(b.dataset.qRecord)await qUpdate(b.dataset.qRecord,'weekly_template',data);else await qInsert('weekly_template',data);qRenderBody()});
+ document.querySelectorAll('[data-q-system-save]').forEach(b=>b.onclick=async()=>{let wd=+b.dataset.qSystemSave,base=Q_MEETING_PLAN.find(x=>x.weekday===wd),data={system_schedule:true,weekday:wd,time:$('qsm-time-'+wd).value,title:$('qsm-title-'+wd).value.trim(),goal:$('qsm-goal-'+wd).value.trim(),agenda:$('qsm-agenda-'+wd).value.split('\n').map(x=>x.trim()).filter(Boolean),advice:$('qsm-advice-'+wd).value.trim(),date:'2099-12-31'};if(!data.title||!data.goal||!data.agenda.length)return alert('Номи ҷаласа, мақсад ва мундариҷаро пур кунед.');if(b.dataset.qRecord)await qUpdate(b.dataset.qRecord,'meeting',data);else await qInsert('meeting',data);qRenderBody()});
  const addM=$('qm-add');if(addM)addM.onclick=async()=>{let d={dept:$('qm-dept').value.trim(),head:$('qm-head').value.trim(),people:$('qm-people').value.trim(),date:$('qm-date').value,time:$('qm-time').value,topic:$('qm-topic').value.trim(),decisions:$('qm-decisions').value.trim()};if(!d.dept||!d.date||!d.topic)return alert('Бахш, сана ва мавзӯи ҷаласаро пур кунед.');await qInsert('meeting',d);qRenderBody()};
- const addO=$('qo-add');if(addO)addO.onclick=async()=>{let t=teachers.find(x=>x.id===$('qo-teacher').value),g=groups.find(x=>x.id===$('qo-group').value);let d={date:$('qo-date').value,teacher_id:t?.id||null,teacher_name:t?.full_name||'',group_id:g?.id||null,group_name:g?.name||'',subject:$('qo-subject').value.trim(),result:$('qo-result').value,good:$('qo-good').value.trim(),weak:$('qo-weak').value.trim(),action:$('qo-action').value.trim()};if(!d.date||!d.teacher_id||!d.group_id)return alert('Сана, омӯзгор ва гурӯҳро интихоб кунед.');await qInsert('observation',d);qRenderBody()};
+ const addO=$('qo-add');if(addO)addO.onclick=async()=>{let t=teachers.find(x=>x.id===$('qo-teacher').value),g=groups.find(x=>x.id===$('qo-group').value);let d={date:$('qo-date').value,teacher_id:t?.id||null,teacher_name:t?.full_name||'',group_id:g?.id||null,group_name:g?.name||'',subject:$('qo-subject').value.trim(),result:$('qo-result').value,good:$('qo-good').value.trim(),weak:$('qo-weak').value.trim(),action:$('qo-action').value.trim(),stages:Q_LESSON_STAGES.map((st,i)=>({title:st.title,minutes:st.minutes,rating:Number($('qo-stage-rate-'+i).value)||null,note:$('qo-stage-note-'+i).value.trim()}))};if(!d.date||!d.teacher_id||!d.group_id)return alert('Сана, омӯзгор ва гурӯҳро интихоб кунед.');await qInsert('observation',d);qRenderBody()};
 }
 
 function nav(){document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);b.onclick=()=>{tab=b.dataset.tab;render()}})}

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Журнал">
+<title>Журнали дарсҳо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f2f6f4;--card:#fff;--ink:#0f2a22;--ink2:#2c443a;--mute:#66796f;--line:#dde6e1;--line2:#ebf1ee;--soft:#f7faf8;
+ --green:#0b4f3c;--green2:#0d6b52;--teal:#0f9488;--tealbg:#e3f4f1;--tealbg2:#f1faf8;
+ --ok:#15803d;--okbg:#e4f6ea;--warn:#b45309;--warnbg:#fdf1db;--bad:#c2412d;--badbg:#fdeae5;
+ --acc:var(--teal);--accbg:var(--tealbg);--star:#e0a100;
+ --r:18px;--r2:12px;
+ --sh:0 1px 2px rgba(15,42,34,.04),0 6px 18px -8px rgba(15,42,34,.10);
+ --sh2:0 2px 6px rgba(15,42,34,.04),0 24px 60px -24px rgba(15,42,34,.25);
+ --grad:linear-gradient(135deg,var(--green2) 0%,var(--teal) 100%);
+ --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+ background:radial-gradient(1100px 520px at 105% -8%,rgba(15,148,136,.11),transparent 62%),radial-gradient(800px 460px at -12% -4%,rgba(11,79,60,.08),transparent 60%),var(--bg) no-repeat}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hidden{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(104px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h2{font-size:17px;margin:20px 0 8px}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 10px 22px -10px rgba(13,107,82,.7);flex:none}
+.logo svg.i{width:22px;height:22px}
+.top h1{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:8px;flex:none}
+.lang,button{font:inherit;color:inherit}
+.lang{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 14px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:600;font-size:14px;color:var(--ink2);box-shadow:var(--sh);cursor:pointer;transition:background .2s,border-color .2s,transform .12s}
+.lang:hover{border-color:#c8d8cf;background:var(--soft)}.lang:active{transform:scale(.97)}
+.lang::before{content:"";width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+#lang{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20'/%3E%3C/svg%3E")}
+#lang::before{color:var(--teal)}
+#logout{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'/%3E%3C/svg%3E");color:var(--bad)}
+#logout:hover{background:var(--badbg);border-color:#f1cdc4}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-weight:600;font-size:14.5px;line-height:1.2;cursor:pointer;box-shadow:0 1px 2px rgba(15,42,34,.05);transition:background .2s,border-color .2s,box-shadow .2s,transform .12s,filter .2s;touch-action:manipulation}
+.btn:hover{border-color:#c8d8cf;background:var(--soft)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.lang:focus-visible,.tabs button:focus-visible{outline:3px solid rgba(15,148,136,.35);outline-offset:2px}
+.btn.primary{background:var(--grad);color:#fff;border:0;box-shadow:0 10px 20px -10px rgba(13,107,82,.7)}
+.btn.primary:hover{filter:brightness(1.07);box-shadow:0 14px 26px -12px rgba(13,107,82,.75)}
+.btn.danger{color:var(--bad);border-color:#f3d4cc}.btn.danger:hover{background:var(--badbg)}
+.btn-ok{color:var(--ok);border-color:#c8e9d2}.btn-ok:hover{background:var(--okbg)}
+.btn-warn{color:var(--warn);border-color:#f2deb6}.btn-warn:hover{background:var(--warnbg)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:13.5px;border-radius:10px}
+.btn.sm svg.i{width:15px;height:15px}
+.btn-block{width:100%;margin-top:16px}
+
+/* Forms */
+input,select,textarea{width:100%;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:16px;margin-top:6px;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
+textarea{height:auto;padding:12px 14px}
+select{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366796f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;text-overflow:ellipsis}
+input[type=date]{display:flex;align-items:center;min-width:0}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input::placeholder{color:#9aaaa2}
+input:hover,select:hover{border-color:#cbd9d1}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(15,148,136,.14)}
+input[type=checkbox]{width:20px;height:20px;margin:0;padding:0;flex:none;border-radius:6px;border:1.5px solid #b9cbc2;background:#fff;cursor:pointer;display:grid;place-items:center}
+input[type=checkbox]:checked{background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--teal)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:14px}
+label.check{display:flex;align-items:center;gap:10px;color:var(--ink2);font-weight:500;font-size:14.5px;margin-top:14px;cursor:pointer;width:fit-content}
+.field>label:first-child{margin-top:0}
+.field{min-width:0}
+
+/* Cards & common */
+.card,.lesson,.stat{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:16px 18px;margin-top:12px;box-shadow:var(--sh)}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.row>*{flex:1 1 160px;min-width:0}
+.muted,.meta{color:var(--mute);font-size:13.5px}
+.meta{display:flex;align-items:center;gap:7px}
+.meta svg.i{width:15px;height:15px;color:#8fa39a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.empty{text-align:center;color:var(--mute);padding:34px 18px;background:var(--card);border:1.5px dashed #cfdcd5;border-radius:var(--r);margin-top:12px;font-size:14.5px}
+.empty::before{content:"";display:block;width:56px;height:56px;margin:0 auto 12px;border-radius:18px;background:var(--tealbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f9488' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='17' rx='2.5'/%3E%3Cpath d='M16 2.5v4M8 2.5v4M3 10h18M9.5 15.5h5'/%3E%3C/svg%3E") center/26px no-repeat}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;background:var(--line2);color:var(--ink2);white-space:nowrap;line-height:1.4}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.75}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--tealbg2);border:1px solid #cdebe5;color:var(--ink2);padding:12px 14px;border-radius:14px;font-size:14px;margin-top:14px;line-height:1.5}
+.note::before{content:"";width:18px;height:18px;flex:none;margin-top:1px;background:var(--teal);-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat;--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E")}
+.dangerText{color:var(--bad)}
+.count{min-width:30px;height:26px;padding:0 9px;border-radius:999px;background:var(--line2);color:var(--ink2);font-size:12.5px;font-weight:700;display:inline-grid;place-items:center;flex:none}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin:26px 0 10px;color:var(--ink)}
+.sec-title::before{content:"";width:4px;height:18px;border-radius:4px;background:var(--grad)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#content>*{animation:rise .3s ease both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Page head */
+.page-head{display:flex;align-items:center;gap:12px;margin:20px 0 2px}
+.ph-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2);box-shadow:var(--sh);color:var(--teal);flex:none}
+.ph-icon svg.i{width:21px;height:21px}
+.ph-icon.sm{width:36px;height:36px;border-radius:11px;background:var(--tealbg);border:0;box-shadow:none;color:var(--green2)}
+.ph-icon.sm svg.i{width:18px;height:18px}
+.page-head h2{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--ink);line-height:1.25}
+
+/* Sidebar / navigation */
+.userbox{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
+.uavatar{width:42px;height:42px;border-radius:13px;background:var(--tealbg);color:var(--green2);display:grid;place-items:center;flex:none}
+.uavatar svg.i{width:20px;height:20px}
+.uinfo{min-width:0;flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#who{font-weight:600;color:var(--ink);font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%}
+#role{background:var(--tealbg);color:var(--green2)}
+.tabs{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(15,42,34,.25)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;border:0;background:none;border-radius:14px;color:var(--mute);cursor:pointer;min-width:0;transition:color .2s,background .2s;touch-action:manipulation}
+.tabs .ic{width:52px;height:30px;border-radius:999px;display:grid;place-items:center;transition:background .2s,color .2s}
+.tabs .ic svg.i{width:21px;height:21px}
+.tabs button.on{color:var(--green)}
+.tabs button.on .ic{background:var(--tealbg);color:var(--green2)}
+.tl{display:flex;flex-direction:column;align-items:center;line-height:1.2;min-width:0;max-width:100%}
+.tl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tl .tg{font-size:11.5px;font-weight:700}
+.tl .ru{font-size:10px;font-weight:500;opacity:.8}
+
+/* Lessons */
+.filters{margin-top:14px}
+.lesson-list{display:grid;gap:12px;margin-top:12px;align-items:start}
+.lesson{position:relative;overflow:hidden;margin-top:0;padding-left:20px}
+.lesson::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+.lesson.st-present::before{background:var(--ok)}.lesson.st-late::before{background:#e59a26}.lesson.st-absent::before{background:var(--bad)}
+.lesson-head{display:flex;gap:14px;align-items:flex-start}
+.num{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:var(--grad);box-shadow:0 8px 16px -8px rgba(13,107,82,.6)}
+.lesson-info{flex:1;min-width:0;display:grid;gap:3px}
+.lesson-info b{font-size:16px;font-weight:700;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.lesson-status{flex:none;padding-top:2px}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.actions .btn{padding:10px 6px}
+.lesson-extra{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.lesson-extra>label:first-child{margin-top:0}
+.lesson-extra .row{gap:8px}
+.lesson-extra .row>*{flex:1 1 120px}
+.lesson-extra>input{margin-top:8px}
+
+/* Reports */
+.stats .stat{margin:0;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:16px}
+.stats .stat::after{content:"";position:absolute;right:-28px;top:-28px;width:96px;height:96px;border-radius:50%;background:currentColor;opacity:.06}
+.si{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}
+.stat b{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1;display:block;color:var(--ink)}
+.stat small{color:var(--mute);font-size:13px;font-weight:500}
+.s-total{color:var(--teal)}.s-total .si{background:var(--tealbg)}
+.s-ok{color:var(--ok)}.s-ok .si{background:var(--okbg)}
+.s-late{color:var(--warn)}.s-late .si{background:var(--warnbg)}
+.s-abs{color:var(--bad)}.s-abs .si{background:var(--badbg)}
+.s-pres{color:var(--green)}.s-pres .si{background:#e2ede8}
+.stats .s-pres{grid-column:1/-1}
+.cards{display:grid;gap:12px}
+.cards .card{margin:0}
+.tcard{transition:box-shadow .2s,transform .2s}
+.tcard:hover{box-shadow:var(--sh2)}
+.tc-head{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#e3f4f1,#cdeae3);color:var(--green);font-weight:800;font-size:15px;display:grid;place-items:center;flex:none;letter-spacing:.02em}
+.tc-name{min-width:0;flex:1}
+.tc-name b{display:block;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.tc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.tc-stats span{background:var(--soft);border:1px solid var(--line2);border-radius:11px;padding:8px 10px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.tc-stats b{font-size:17px;color:var(--ink);font-weight:700;margin-top:2px}
+
+/* Catalog */
+.section{padding:0;overflow:hidden;margin-top:16px}
+.sec-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line2)}
+.sec-head h2{margin:0;font-size:17px;font-weight:700;flex:1;min-width:0}
+.add-row{display:flex;gap:8px;padding:14px 18px;background:var(--soft);border-bottom:1px solid var(--line2)}
+.add-row input{margin:0;flex:1;min-width:0;background:#fff}
+.add-row .btn{flex:none}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.item{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--line2);min-height:58px;transition:background .15s}
+.item:hover{background:var(--soft)}
+.item-name{flex:1;min-width:0;font-weight:500;color:var(--ink);overflow-wrap:anywhere;line-height:1.35}
+.item-actions{display:flex;gap:6px;flex:none}
+.item.archived .item-name{color:var(--mute)}
+.item.archived .item-actions .danger{background:var(--line2);color:var(--mute);border-color:var(--line)}
+
+/* Schedule */
+.form-grid{display:grid;grid-template-columns:1fr;gap:14px 16px}
+.day{padding:0;overflow:hidden}
+.day-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line2);background:linear-gradient(180deg,#fbfdfc,#fff)}
+.day-badge{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;flex:none}
+.day-head b{flex:1;font-size:16px}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:700;padding:10px 18px;background:var(--soft);border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:11px 18px;border-bottom:1px solid var(--line2);vertical-align:middle;color:var(--ink2)}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#f6faf8}
+.tbl td:nth-child(4){color:var(--ink);font-weight:500}
+.lnum{display:inline-flex;align-items:center;padding:3px 10px;border-radius:8px;background:var(--tealbg);color:var(--green2);font-weight:700;font-size:13px;white-space:nowrap}
+
+/* Login */
+.login{display:grid;grid-template-columns:1fr;max-width:980px;margin:3vh auto 0;background:var(--card);border-radius:24px;box-shadow:var(--sh2);border:1px solid var(--line2);overflow:hidden}
+.login-art{display:none}
+.login-form{padding:28px 22px 26px}
+.lf-icon{width:54px;height:54px;border-radius:17px;background:var(--grad);color:#fff;display:grid;place-items:center;margin-bottom:18px;box-shadow:0 12px 24px -12px rgba(13,107,82,.7)}
+.lf-icon svg.i{width:24px;height:24px}
+.login-form h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px;line-height:1.25;color:var(--ink)}
+.input-icon{position:relative}
+.input-icon svg.i{position:absolute;left:14px;top:calc(50% + 3px);transform:translateY(-50%);color:#8fa39a;pointer-events:none}
+.input-icon input{padding-left:44px;height:50px}
+#signIn{width:100%;margin-top:22px;min-height:52px;font-size:16px}
+
+/* Author */
+.author{margin-top:40px;padding:22px 16px 4px;text-align:center;color:var(--mute);font-size:13px;line-height:1.65;border-top:1px solid var(--line)}
+.author b{display:block;color:var(--green);font-size:15px;font-weight:700;margin-top:2px;letter-spacing:-.01em}
+.author .copy{margin-top:8px;font-size:12.5px;opacity:.9}
+
+/* Responsive */
+@media (max-width:520px){
+ .top h1{font-size:18px}.logo{width:38px;height:38px;border-radius:12px}
+ .lang{padding:0 12px;height:40px}
+ #logout{font-size:0;gap:0;width:40px;padding:0;justify-content:center}
+ .lesson-head{flex-wrap:wrap}
+ .lesson-status{width:100%;padding:0 0 0 58px}
+ .card,.lesson{padding:14px 15px}.lesson{padding-left:17px}
+ .item{padding:10px 14px;flex-wrap:wrap}.sec-head,.add-row{padding-left:14px;padding-right:14px}
+ .item-name{flex-basis:calc(100% - 10px)}
+ .item-actions{width:100%}.item-actions .btn{flex:1}
+ .tc-stats span{padding:7px 8px}
+}
+@media (max-width:639px){
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl tr{padding:12px 16px;border-bottom:1px solid var(--line2)}
+ .tbl tbody tr:last-child{border-bottom:0}
+ .tbl td{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border:0;text-align:right}
+ .tbl td::before{content:attr(data-l);color:var(--mute);font-size:12.5px;text-align:left;flex:none}
+ .tbl td:first-child{margin-bottom:4px}
+ .tbl tbody tr:hover td{background:none}
+}
+@media (min-width:640px){
+ .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(5,minmax(0,1fr))}.stats .s-pres{grid-column:auto}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .login-form{padding:40px 36px}
+}
+@media (min-width:860px){
+ .login{grid-template-columns:1.05fr 1fr;margin-top:5vh}
+ .login-art{display:flex;position:relative;flex-direction:column;padding:44px 40px;color:#fff;min-height:540px;overflow:hidden;background:radial-gradient(circle at 88% 12%,rgba(255,255,255,.18),transparent 38%),linear-gradient(155deg,#093a2d 0%,var(--green2) 55%,var(--teal) 100%)}
+ .login-art::before,.login-art::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
+ .login-art::before{width:380px;height:380px;right:-140px;bottom:-140px}
+ .login-art::after{width:240px;height:240px;right:-70px;bottom:-70px;background:rgba(255,255,255,.05)}
+ .la-logo{width:58px;height:58px;border-radius:17px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center}
+ .la-logo svg.i{width:28px;height:28px}
+ .la-title{font-size:32px;font-weight:800;letter-spacing:-.025em;margin-top:26px;line-height:1.15}
+ .la-list{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:10px;position:relative;z-index:1}
+ .la-list li{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);font-weight:500;font-size:14.5px}
+ .la-list li span{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+ .la-list li svg.i{width:17px;height:17px}
+ .login-form{padding:52px 44px;display:flex;flex-direction:column;justify-content:center}
+}
+@media (min-width:960px){
+ .wrap{padding:28px 28px 32px}
+ .top{margin-bottom:24px}
+ .top h1{font-size:22px}.logo{width:46px;height:46px}
+ #main{display:grid;grid-template-columns:268px minmax(0,1fr);gap:26px;align-items:start}
+ .side{position:sticky;top:20px;display:flex;flex-direction:column;gap:14px}
+ .uinfo{flex-direction:column;align-items:flex-start;gap:4px}
+ .tabs{position:static;display:flex;flex-direction:column;gap:4px;padding:10px;background:var(--card);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--sh);-webkit-backdrop-filter:none;backdrop-filter:none}
+ .tabs button{flex-direction:row;justify-content:flex-start;gap:12px;padding:9px 10px;border-radius:13px;text-align:left;color:var(--ink2)}
+ .tabs button:hover{background:var(--soft)}
+ .tabs .ic{width:40px;height:40px;border-radius:12px;background:var(--line2);color:var(--mute)}
+ .tabs button.on{background:var(--tealbg2);color:var(--green)}
+ .tabs button.on .ic{background:var(--grad);color:#fff;box-shadow:0 8px 16px -8px rgba(13,107,82,.65)}
+ .tl{align-items:flex-start}
+ .tl .tg{font-size:14.5px}.tl .ru{font-size:12.5px;opacity:.75}
+ .page-head{margin-top:0}
+ .page-head h2{font-size:24px}
+}
+@media (min-width:1100px){
+ .lesson-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Quality management */
+.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.q-subnav{display:flex;gap:7px;overflow-x:auto;padding:4px 1px 8px;margin-top:12px;scrollbar-width:thin}
+.q-subnav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:9px 13px;font:600 13px var(--font);cursor:pointer}
+.q-subnav button.on{background:var(--green);border-color:var(--green);color:#fff}
+.q-item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line2)}
+.q-item:last-child{border-bottom:0}
+.q-num{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:10px;background:var(--tealbg);color:var(--green);font-weight:800;font-size:13px}
+.q-item-main{flex:1;min-width:0}
+.q-item-main b{display:block;font-size:14px}
+.q-item-main small{display:block;color:var(--mute);font-size:12.5px;margin-top:3px}
+.q-done{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);padding:7px 10px;font:600 12px var(--font);cursor:pointer;white-space:nowrap}
+.q-done.done{background:var(--okbg);color:var(--ok);border-color:#c8e9d2}
+.q-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.q-form .wide{grid-column:1/-1}
+.q-form label{margin-top:4px}
+.q-form textarea{min-height:76px}
+.q-meeting{border-left:4px solid var(--teal);padding-left:14px}
+.q-stage-time{font-size:12px;color:var(--teal);font-weight:700;white-space:nowrap}
+.q-stat{background:var(--soft);border:1px solid var(--line2);border-radius:14px;padding:13px}
+.q-stat b{display:block;font-size:23px;color:var(--green)}
+.q-stat span{font-size:12px;color:var(--mute)}
+.q-template-row{padding:10px 0;border-bottom:1px solid var(--line2)}
+.q-template-row:last-child{border-bottom:0}
+
+.q-day{border-top:5px solid var(--teal);overflow:hidden}
+.q-day:nth-of-type(3n){border-top-color:#d48a43}.q-day:nth-of-type(3n+1){border-top-color:#639c78}
+.q-day h3{margin:0 0 8px;font-size:16px}.q-day ul,.q-agenda{padding-left:20px;margin:8px 0}.q-day li,.q-agenda li{margin:6px 0}
+.q-doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.q-meeting-plan{border-left:4px solid var(--teal)}.q-meeting-plan h3{margin:0 0 6px;font-size:16px}
+.q-rules{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.q-rules li{margin:6px 0}.q-edit-area{min-height:150px}
+@media(max-width:600px){.q-doc-grid{grid-template-columns:1fr}}
+.q-stage-list{display:grid;gap:9px;margin-top:12px}.q-stage-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px, .9fr);gap:10px;align-items:center;padding:10px;border:1px solid var(--line2);border-radius:10px;background:var(--soft)}.q-stage-row small{display:block;color:var(--mute);font-size:12px;margin-top:4px}.q-stage-controls{display:grid;grid-template-columns:72px minmax(0,1fr);gap:7px}.q-stage-controls input,.q-stage-controls select{min-width:0}.q-stage-results{padding-left:22px}.q-stage-results li{margin:7px 0}.q-stage-results small{display:block;color:var(--mute)}@media(max-width:520px){.q-stage-row{grid-template-columns:1fr}.q-stage-controls{grid-template-columns:82px minmax(0,1fr)}}
+@media(max-width:520px){.q-form{grid-template-columns:1fr}.q-form .wide{grid-column:auto}.q-item{gap:8px}.q-done{padding:7px 8px}.tabs .tl .tg{font-size:10.5px}}
+
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><span class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><h1>Журнали дарсҳо</h1></div><div class="top-actions"><button class="lang" id="lang">Русский</button><button class="lang hidden" id="logout" aria-label="Выйти">Выйти</button></div></header>
+<section id="login" class="login">
+<div class="login-art" aria-hidden="true">
+<div class="la-logo"><svg class="i" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div>
+<div class="la-title">Журнали дарсҳо</div>
+<ul class="la-list">
+<li><span><svg class="i" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>Дарсҳо / Уроки</li>
+<li><span><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M12 10v7M17 6v11"/></svg></span>Ҳисобот / Отчёт</li>
+<li><span><svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></span>Маълумот / Справочники</li>
+<li><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></span>Ҷадвал / Расписание</li>
+</ul>
+</div>
+<div class="login-form">
+<div class="lf-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+<h2>Вуруд ба журнал / Вход в журнал</h2>
+<label for="email">Email</label><div class="input-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg><input id="email" type="email" autocomplete="username" placeholder="email"></div>
+<label for="password">Пароль / Пароль</label><div class="input-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+<button class="btn primary" id="signIn">Войти</button>
+<div id="loginMsg" class="note">Войдите под учётной записью, созданной в Supabase Authentication → Users.</div>
+</div>
+</section>
+<section id="main" class="hidden">
+<aside class="side">
+<div class="userbox"><span class="uavatar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="uinfo"><div class="muted" id="who"></div><span class="pill" id="role"></span></div></div>
+<nav class="tabs">
+<button class="on" data-tab="lessons"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span class="tl"><span class="tg">Дарсҳо</span><span class="ru">Уроки</span></span></button>
+<button data-tab="reports"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v2M12 10v7M17 6v11"/></svg></span><span class="tl"><span class="tg">Ҳисобот</span><span class="ru">Отчёт</span></span></button>
+<button data-tab="catalog"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></span><span class="tl"><span class="tg">Маълумот</span><span class="ru">Справочники</span></span></button>
+<button data-tab="schedule"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></span><span class="tl"><span class="tg">Ҷадвал</span><span class="ru">Расписание</span></span></button>
+<button data-tab="quality"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5a2 2 0 0 0-2 2v13h18V7a2 2 0 0 0-2-2h-4"/><path d="M9 3h6v4H9zM7 12h10M7 16h7"/></svg></span><span class="tl"><span class="tg">Назорат</span><span class="ru">Контроль</span></span></button>
+<button data-tab="users" class="hidden"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><span class="tl"><span class="tg">Истифодабарандагон</span><span class="ru">Пользователи</span></span></button>
+</nav>
+</aside>
+<div id="content"></div>
+</section>
+<footer class="author"><div>Муаллиф ва таҳиягар:</div><b>Абдуллоев Умрали Абдулович</b><div class="copy">© 2026. Ҳамаи ҳуқуқҳо ҳифз шудаанд.</div></footer></div>
+<script>
+// UI helpers (icons and page headings) — presentation only
+const ICONS={quality:'<path d="M9 5H5a2 2 0 0 0-2 2v13h18V7a2 2 0 0 0-2-2h-4"/><path d="M9 3h6v4H9zM7 12h10M7 16h7"/>',lessons:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',reports:'<path d="M3 3v18h18"/><path d="M7 15v2M12 10v7M17 6v11"/>',catalog:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>',schedule:'<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',teachers:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',subjects:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',study_groups:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',plus:'<path d="M12 5v14M5 12h14"/>',download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',total:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/>',ok:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',late:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3 2 6M22 6l-3-3"/>',absent:'<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>',pres:'<path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>',save:'<path d="M20 6 9 17l-5-5"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',archive:'<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>'};
+const ic=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
+const TAB_TITLES={quality:'Назорати таълим / Контроль качества',lessons:'Дарсҳо / Уроки',reports:'Ҳисобот / Отчёт',catalog:'Маълумот / Справочники',schedule:'Ҷадвал / Расписание',users:'Идоракунии истифодабарандагон / Управление пользователями'};
+const pageHead=t=>'<div class="page-head"><span class="ph-icon">'+ic(t)+'</span><h2>'+TAB_TITLES[t]+'</h2></div>';
+const initials=n=>String(n||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'—';
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://jjoejtsvwxexqpwdqlle.supabase.co';
+const SUPABASE_KEY='sb_publishable_B7JxJGQ4cufQ42MfK3PnaQ_UpZvke2R';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const TEACHERS=["Азизода С.Б.","Аёмбекова С.","Баёнов Б.","Бобоназарзода М.","Давлатзода А.Д.","Зумратов Қ.","Мавлонова С.Б.","Маҳмадалиева Н.","Миров Ш.","Мирсаидова Ҳ.Б.","Мискинова Н.М.","Назархудоева Г.Ф.","Насуллоева Т.Н.","Норов Д.Р.","Парвинзода А.П.","Пиракова Р.Ф.","Саймузафарзода С.С.","Табаров М.Э.","Тиллоева М.","Файзулозода Б.Б.","Худойбердиева М.Э.","Шарипов Б.Т.","Шоихуртекзодои Ш.","Шораҳимова З.","Шукурова С.Д.","Юнусова Ш.Ш.","Ғайбулозода З.","Ғафурова М.Н.","Қурбонзода М.С.","Қурбонов А.А.","Ҷунайдуллозода М.Ҷ."];
+const SUBJECTS=["Забони модарӣ","Ҳифзи меҳнат ва экология","Таърихи умумӣ","Биология","ФИ-Ҳуҷҷатгузории корӣ","Забони русӣ","Забони хориҷӣ","Физика","Асосҳои соҳибкори","Технологияи иттилоотӣ","Асосҳои реклама","Таърихи халқи тоҷик","Муҳосиб 1С","Ҳисоби муҳосибӣ","Асосҳои омузиши интернет ва шабакаҳо","Ситемаи идоракунии базаи маълумотҳо","Маърифати оиладорӣ","Химия","Маводшиносӣ","Системаи амалёти ва барномаҳои офиси","ОДҲ","ФИ-Менеҷменти савдо","ТИКХУ","Истифодабарии техникаи компютерӣ","Системаи амалёти ва барномаҳои офисӣ","Геометрия","Молшиносии маводи хӯрока","Тарбияи ҷисмонӣ","ФИ-ТХКУ","Баҳисобгирӣ ва гузориш","Алгебра","Баҳисобгири ва гузориш","Зеҳни сунъи ва рақамикунони","Молшиносии маводи ғайрихӯрока","География","Техналогияи тахасусӣ","Ҳисоби савдо","Адабиёти тоҷик","Менеҷменти савдо","Назарияи муҳосибӣ","Физиологияи ғизо","ФИ-Нархгузорӣ ва ҳисоб","ФИ- Таҷҳизоти компютерӣ","Сохтори компютери фарди","ФИ-Истифодаи техникаи компютери","Менеҷменти сайёҳӣ","Ҳуқуқи инсон","Молшиноси маводи ғайри хурока","Сохтори компютерӣ фардӣ","Асосҳои омузиши интернет","Забонҳои барномасози","Таҳлили амалёти хоҷагидори","Расмкаши ва шаклсозӣ","Забони хориҷӣ-касбомузӣ","Таҷҳизоти муассисаи савдо","ФИ-Молшиносии маводи хӯрока","ТКХУ","Масолеҳшиносӣ","Асосҳои омӯзиши интернет","Технологияи тахассусӣ","Туроперейтинг"];
+const GROUPS=[["275","Ошпаз-каннод"],["276","Ошпаз-каннод"],["277","Ошпази таомҳои хориҷӣ"],["278","Туроператор"],["279","Ҳисобдор (бо донистани компютер)"],["280","Ҳисобдор (бо донистани компютер)"],["281","Хазинадор-назоратчӣ"],["282","Системаи компютерӣ ва Интернет-технология"],["283","Системаи компютерӣ ва Интернет-технология"],["264","Ошпаз-каннод"],["266","Ҳисобдор (бо донистани компютер)"],["267","Хазинадор-назоратчӣ"],["268","Системаи компютерӣ ва Интернет-технология"],["270","Системаи компютерӣ ва Интернет-технология"],["274","Хазинадор-назоратчӣ"]];
+
+// Исходное расписание из первоначального журнала: 7 дней × 7 уроков × 15 групп.
+const ORIGINAL_X=[[[0,[0,11],[1,28],[2,0],[3,3],[4,30],0,[5,25],[6,9],[7,15],[8,6],0,[8,17],[9,12],[10,2]],[0,[0,11],[1,28],[11,0],[3,3],[12,30],0,[5,25],[6,9],[7,15],[13,20],0,[14,13],[15,12],[10,2]],[0,[7,15],[16,25],[1,28],[2,0],[3,3],0,[0,11],[17,27],[18,10],[6,9],0,[19,13],[15,12],[9,7]],[0,[7,15],[20,21],[1,28],[11,0],[9,12],0,[0,11],[17,27],[18,10],[3,1],0,[6,9],[5,25],[21,30]],[0,[3,3],[9,12],[16,25],[1,28],[2,0],0,[6,9],[0,11],[22,10],[23,20],0,[24,13],[25,15],[26,2]],[0,[3,3],[27,5],[5,25],[1,28],[11,0],0,[6,9],[0,11],[28,10],[25,15],0,[3,1],[24,12],[29,30]],[0,0,0,0,0,[16,25],0,0,0,[0,11],0,0,0,0,0]],[[[0,11],0,[2,0],[3,3],[5,25],[1,28],[6,9],0,[3,1],[30,26],[7,15],[31,29],0,[32,12],[33,2]],[[0,11],0,[11,0],[3,3],[5,25],[27,5],[3,1],0,[34,28],[30,26],[7,15],[31,29],0,[19,12],[6,9]],[[7,15],0,[0,11],[9,12],[16,25],[6,9],[3,1],0,[1,28],[35,10],[13,20],[8,17],0,[30,26],[36,30]],[[7,15],0,[0,11],[5,25],[20,21],[6,9],[25,14],0,[1,28],[9,19],[9,12],[36,29],0,[30,26],[36,30]],[[37,11],0,[25,14],[20,21],[27,5],[7,15],[34,28],0,[3,1],[5,25],[23,20],[38,29],0,[32,12],[33,2]],[[37,11],0,[34,28],[27,5],[9,12],[7,15],[6,9],0,[25,14],[5,25],[27,16],[10,29],0,0,[27,5]],[0,0,0,0,0,0,0,0,0,0,[0,11],0,0,0,0]],[[[5,25],[1,28],0,[0,11],[6,9],[39,30],[2,0],[25,14],0,[40,10],[39,20],[7,15],[30,26],0,[26,2]],[[5,25],[1,28],0,[0,11],[6,9],[25,14],[11,0],[9,7],0,[22,10],[39,20],[7,15],[30,26],0,[26,2]],[[41,18],[37,11],0,[7,15],[25,14],[1,28],[27,5],[42,7],0,[8,20],[5,25],[30,26],[43,13],0,[29,30]],[[25,14],[37,11],0,[7,15],[4,6],[20,21],[1,28],[27,5],0,[37,18],[5,25],[30,26],[44,13],0,[29,30]],[[1,28],[20,21],0,[25,14],[12,20],[5,25],[10,8],[37,11],0,[25,15],[30,26],[10,29],[14,13],0,[2,0]],[[1,28],[25,14],0,[45,22],[39,6],[5,25],[26,8],[37,11],0,[11,0],[30,26],[25,15],[37,18],0,[33,2]],[0,0,0,[37,11],0,0,0,[16,25],0,0,0,0,0,0,0]],[[[9,12],[46,24],[3,3],0,[0,11],[30,26],[5,25],[1,28],[20,21],0,[13,20],[47,29],[7,15],[17,27],0],[[3,3],[6,9],[46,24],0,[0,11],[30,26],[5,25],[1,28],[48,19],0,[17,27],[47,29],[7,15],[43,12],0],[[3,3],[2,0],[37,11],0,[7,15],[46,24],[30,26],[17,27],[42,19],0,[37,18],[1,28],[5,25],[6,9],0],[[46,24],[11,0],[37,11],0,[7,15],[34,28],[30,26],[17,27],[27,5],0,[49,20],[38,29],[5,25],[50,12],0],[[27,5],[6,9],[41,24],0,[37,11],[3,3],[1,28],[30,26],[2,0],0,[51,6],[5,25],[9,12],[7,15],0],[[20,21],[18,23],[3,3],0,[37,11],0,[17,27],[30,26],[11,0],0,[19,6],[5,25],[27,16],[7,15],0],[0,0,0,0,0,0,0,0,0,0,0,[0,11],0,0,0]],[[[17,4],[52,23],[30,26],[53,9],0,[0,11],[17,27],[46,24],[5,25],[40,10],0,[11,0],[1,28],[44,12],[21,30]],[[17,4],[27,5],[30,26],[34,28],0,[0,11],[46,24],[20,21],[5,25],[17,27],0,[10,29],[15,13],[44,12],[6,9]],[[52,24],[30,26],[5,25],[6,9],0,[17,4],[20,21],[2,0],[37,11],[1,28],0,[17,27],[44,13],[14,12],[54,30]],[[18,24],[30,26],[5,25],[6,9],0,[17,4],[55,8],[11,0],[37,11],[56,10],0,[36,29],[25,15],[14,12],[1,28]],[[2,0],[17,4],[6,9],[30,26],0,[37,11],[16,25],[34,28],[7,15],[35,10],0,[21,29],[32,13],[37,18],[57,24]],[[11,0],[17,4],[18,24],[30,26],0,[37,11],[9,12],0,[7,15],[28,10],0,[21,29],0,[5,25],[54,30]],[0,0,0,[37,11],0,0,0,0,0,0,0,0,0,0,0]],[[[6,9],[5,25],[7,15],[17,4],[34,28],0,[0,11],[48,7],[30,26],[3,1],[11,0],[9,12],[32,13],[8,2],[57,24]],[[6,9],[5,25],[7,15],[17,4],[46,24],0,[0,11],[58,7],[30,26],[56,10],[1,28],[3,1],[11,0],[50,12],[10,2]],[[30,26],[41,23],[59,24],[60,22],[17,4],0,[7,15],[3,1],[16,25],[27,16],[12,20],[6,9],[50,13],[1,28],[0,11]],[[30,26],[34,28],[6,9],[46,24],[17,4],0,[7,15],[3,1],[9,19],[18,10],[19,6],[37,18],[50,13],[0,11],[5,25]],[[16,25],[9,12],[17,4],0,[30,26],0,[37,11],[7,15],[46,24],[6,9],[12,20],[27,16],[15,13],[3,1],[1,28]],[[34,28],[16,25],[17,4],0,[30,26],0,[37,11],[7,15],[58,19],0,0,0,[17,27],[27,16],[8,23]],[0,0,0,0,0,0,0,0,0,0,0,0,[0,11],0,0]]];
+
+let user=null,profile=null,tab='lessons',lang='ru',teachers=[],subjects=[],groups=[],schedule=[],records=[],qualityRows=[],qualityView='weekly',qualityWeek='';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isAdmin=()=>profile?.role==='admin', canEdit=()=>['admin','operator'].includes(profile?.role);
+function msg(s){$('loginMsg').textContent=s}
+$('signIn').onclick=async()=>{msg('Проверяем вход…');let {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg(error.message);return}await start(data.user)};
+$('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('lang').onclick=()=>{lang=lang==='ru'?'tg':'ru';$('lang').textContent=lang==='ru'?'Тоҷикӣ':'Русский';render()};
+sb.auth.getSession().then(async({data})=>{if(data.session)await start(data.session.user)});
+async function start(u){user=u;let {data:p,error}=await sb.from('profiles').select('*').eq('id',u.id).single();if(error||!p){msg('Профиль пользователя не найден. Проверьте profiles в Supabase.');return}profile=p;$('login').classList.add('hidden');$('main').classList.remove('hidden');$('logout').classList.remove('hidden');$('who').textContent=p.full_name||u.email;$('role').textContent=p.role;await loadAll();render()}
+async function loadAll(){let [a,b,c,d,e]=await Promise.all([sb.from('teachers').select('*').order('full_name'),sb.from('subjects').select('*').order('name'),sb.from('study_groups').select('*').order('name'),sb.from('schedule_entries').select('*,teachers(full_name),subjects(name),study_groups(name)').order('weekday').order('lesson_number'),sb.from('lesson_records').select('*').order('lesson_date',{ascending:false}).limit(3000)]);for(let x of [a,b,c,d,e])if(x.error)console.warn(x.error);teachers=a.data||[];subjects=b.data||[];groups=c.data||[];schedule=d.data||[];records=e.data||[]}
+async function seed(){
+ if(!isAdmin())return alert('Только администратор может выполнить первоначальную загрузку.');
+ if(!confirm('Загрузить исходные списки и полное расписание из старого журнала? Существующие совпадающие уроки будут обновлены.'))return;
+ for(const [table,field,values] of [['teachers','full_name',TEACHERS],['subjects','name',SUBJECTS],['study_groups','name',GROUPS.map(([n,name])=>'№'+n+' · '+name)]]){
+  let {data,error}=await sb.from(table).select(field);if(error){alert(error.message);return}
+  let have=new Set((data||[]).map(x=>x[field]));let missing=values.filter(v=>!have.has(v));
+  if(missing.length){let ins=await sb.from(table).insert(missing.map(v=>({[field]:v})));if(ins.error){alert('Ошибка '+table+': '+ins.error.message);return}}
+ }
+ await loadAll();
+ const teacherByName=new Map(teachers.map(x=>[x.full_name,x.id]));
+ const subjectByName=new Map(subjects.map(x=>[x.name,x.id]));
+ const groupByName=new Map(groups.map(x=>[x.name,x.id]));
+ const rows=[];let missingRefs=[];
+ for(let d=0;d<ORIGINAL_X.length;d++)for(let p=0;p<ORIGINAL_X[d].length;p++)for(let g=0;g<ORIGINAL_X[d][p].length;g++){
+  const cell=ORIGINAL_X[d][p][g];if(!Array.isArray(cell))continue;
+  const [si,ti]=cell;const groupName='№'+GROUPS[g][0]+' · '+GROUPS[g][1];
+  const teacherId=teacherByName.get(TEACHERS[ti]),subjectId=subjectByName.get(SUBJECTS[si]),groupId=groupByName.get(groupName);
+  if(!teacherId||!subjectId||!groupId){missingRefs.push({d,p,g,si,ti});continue}
+  rows.push({weekday:d,lesson_number:p+1,group_id:groupId,teacher_id:teacherId,subject_id:subjectId});
+ }
+ for(let i=0;i<rows.length;i+=100){let {error}=await sb.from('schedule_entries').upsert(rows.slice(i,i+100),{onConflict:'weekday,lesson_number,group_id'});if(error){alert('Справочники загружены, но ошибка при переносе расписания: '+error.message+'\nУроков подготовлено: '+rows.length);return}}
+ await loadAll();render();alert('Готово! Загружены преподаватели, предметы, группы и '+rows.length+' записей расписания на 7 дней.');
+}
+
+
+// Quality management: weekly supervision, meetings, lesson analysis and weekly summary.
+const Q_DEFAULTS=[
+ {weekday:0,title:'Санҷиши ҳуҷҷатгузорӣ ва нақшаи дарс',detail:'Нақшаи тақвимӣ-мавзӯӣ, нақшаи дарсӣ, журнал ва ҳозиршавии хонандагон.'},
+ {weekday:1,title:'Назорати дарсҳои назариявӣ',detail:'Мушоҳидаи дарс, усулҳои таълим ва фаҳмиши хонандагон.'},
+ {weekday:2,title:'Назорати дарсҳои амалӣ',detail:'Иҷрои супоришҳои амалӣ, иштироки хонандагон ва малакаҳои амалӣ.'},
+ {weekday:3,title:'Назорати таълими истеҳсолӣ',detail:'Рафти машғулият, малакаҳои касбӣ ва риояи қоидаҳои бехатарӣ.'},
+ {weekday:4,title:'Мониторинги дониш ва давомот',detail:'Сатҳи азхудкунӣ, давомот ва муайян кардани хонандагони сустхон.'},
+ {weekday:5,title:'Ҷамъбасти натиҷаҳои ҳафта',detail:'Таҳлили натиҷаҳо, камбудиҳо ва чораҳои ислоҳӣ.'}
+];
+const Q_DAYS=['Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе','Якшанбе'];
+const Q_STAGES=[
+ ['Лаҳзаи ташкилӣ','2 дақ.','Салом, санҷиши ҳозиршавӣ, омодагии хонандагон ва тартиби синф.','Оё дарс сари вақт ва муташаккилона оғоз шуд?'],
+ ['Санҷиши вазифаи хонагӣ','5 дақ.','Санҷиши вазифаи хонагии гузашта ва баррасии хатогиҳо.','Оё иҷрои вазифа воқеан санҷида шуд?'],
+ ['Пурсиши мавзӯи гузашта','5 дақ.','Саволу ҷавоб, тест ё супориши кӯтоҳ барои санҷиши дониш.','Оё хонандагони гуногун ба пурсиш ҷалб шуданд?'],
+ ['Эълони мавзӯъ ва мақсад','3 дақ.','Эълони мавзӯъ, шарҳи мақсад ва натиҷаи интизории дарс.','Оё хонандагон фаҳмиданд, ки чиро меомӯзанд?'],
+ ['Баёни мавзӯи нав','15 дақ.','Шарҳи пайдарпай, мисолҳо, саволу ҷавоб ва маводи аёнӣ.','Оё шарҳ фаҳмо, илмӣ ва ба сатҳи хонандагон мувофиқ аст?'],
+ ['Мустаҳкамкунии мавзӯи нав','8 дақ.','Машқ, супориш ва кори мустақилона.','Оё хонандагон донишро мустақилона истифода бурда метавонанд?'],
+ ['Ҷамъбаст ва баҳогузорӣ','5 дақ.','Ҷамъбасти натиҷа, саволҳои ниҳоӣ ва баҳогузории асоснок.','Оё натиҷаи дарс ва сатҳи азхудкунӣ муайян шуд?'],
+ ['Супориши вазифаи хонагӣ','2 дақ.','Фаҳмонидани вазифа ва тарзи иҷрои он.','Оё вазифа равшан ва фаҳмо дода шуд?']
+];
+const qWeekStart=(d)=>{let x=new Date(d.getFullYear(),d.getMonth(),d.getDate());let wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const qDate=(s)=>new Date(s+'T12:00:00');
+const qEsc=esc;
+const Q_DAY_PLAN=[
+ {weekday:0,title:'Рӯзи мониторинг ва назорат',tasks:['Тафтиши ҳузур ва интизоми омӯзгорон дар дарсҳои аввал.','Санҷиши ҷӯраҳоли синфӣ ва журнали электронии бақайдгирии ҳузур.','Назорати сифати дарсҳои амалӣ ва назариявӣ.','Қабули ҳисоботи кӯтоҳи омӯзгорон оид ба ҳолати синфхонаҳо ва таҷҳизот.','Муошират бо роҳбарони синфҳо барои муайян кардани масъалаҳои фаврӣ.','Омодасозии нақшаи ҳафтавӣ.']},
+ {weekday:1,title:'Таҳлил, омӯзиш ва ҷаласаҳо',tasks:['Таҳлили сифати гузариши дарсҳо (аз рӯйи санҷиши рӯзи душанбе).','Таҳлили фаъолияти ҳафтаи гузашта ва таҳияи хулоса.','Ташкили дарсҳои кушод, рӯйнамоҳо, семинарҳои методӣ.','Кор бо омӯзгорони ҷавон (кӯмак, тавсия, дарснамоҳо).','Таҳия ва баррасии нақшаи чорабиниҳои таълимӣ.']},
+ {weekday:2,title:'Рӯзи кор бо ҳуҷҷатгузорӣ ва ҳисобот',tasks:['Санҷиши пурраи ҳуҷҷатгузорӣ: нақшаи таълим, супоришномаҳо, амрҳо, протоколҳои ҷаласа, ҳисоботҳои ҳафтаина ва моҳона.','Коркарди маълумоти таҳлилӣ: ҳозиршавии омӯзгорон, ҳозиршавии хонандагон, сифати таълим ва иҷрои нақшаи дарсӣ.','Ҷаласа бо роҳбарияти литсей.','Таъмини ҳамоҳангии равандҳои таълимӣ.']},
+ {weekday:3,title:'Назорати дохилии таълим',tasks:['Гузаронидани тафтиши сарироҳии дарсҳо.','Назорати фаннӣ: сифати фаҳмондани мавод, услуби педагогӣ, истифодаи ТИ ва презентатсияҳо.','Санҷиши дафтари кори тарбия ва дафтари кор бо волидон.','Муошират бо омӯзгороне, ки камбудӣ доранд.','Омодасозии нақшаи семинарҳо ва тренингҳо.']},
+ {weekday:4,title:'Хулосабарорӣ ва таҳияи ҳуҷҷатҳо',tasks:['Хулосаи умумии ҳафта: даромадани омӯзгорон, риояи реҷаи таҳсил ва сифати гузариши дарсҳо.','Гузоришҳои роҳбарони синфҳо, гузоришҳои омӯзгорон.','Ташкили ҷаласаи методӣ ва педагогӣ (агар масъала бошад).','Ташкили корҳои тарбиявӣ ва омодагӣ ба чорабиниҳои ҳафтаи оянда.','Омодасозии ҳисобот ба директор.']},
+ {weekday:5,title:'Рӯзи қабули муроҷиатҳо ва корҳои иловагӣ',tasks:['Кор бо волидон: қабул, тавсия, ҳамкорӣ.','Ҷаласа бо роҳбарони синфҳо.','Кор бо хонандагони қафомонда.','Тартиб додани ҳуҷҷатҳо барои комиссияҳо.','Санҷиши синфхонаҳо ва лабораторияҳо.']},
+ {weekday:6,title:'Рӯзи истироҳат / Корҳои дуркорӣ',tasks:['Омода кардани ҳисоботи моҳона.','Таҳияи нақшаи кори ҳафтаи нав.','Гузоштани супоришҳо ба омӯзгорон.']}
+];
+const Q_MEETING_PLAN=[
+ {weekday:0,time:'14:00',title:'Ҷаласаи «Ҳадаф ва самт»',goal:'Муайян кардани самт ва ҳадафҳои ҳафта',agenda:['1–2 масъалаи калидии ҳафта','Муайян кардани мушкилоти асосӣ','Тақсими супоришҳо','Муайян кардани масъул ва муҳлат'],advice:'Танҳо масъалаҳое ворид шаванд, ки ба сифати таълим таъсир доранд. Ҷаласа ҷои баҳс нест — ҷои қарор аст.'},
+ {weekday:2,time:'14:00',title:'Ҷаласаи «Таҳлил ва ислоҳ»',goal:'Назорати иҷро ва ислоҳи камбудиҳо',agenda:['Гузориши кӯтоҳи масъулон','Чӣ иҷро шуд / чӣ иҷро нашуд','Сабабҳои мушкил','Қарорҳои фаврӣ'],advice:'Айбҷӯӣ манъ аст. Савол диҳед, то корманд худаш ба хулоса ояд.'},
+ {weekday:4,time:'14:00',title:'Ҷаласаи «Натиҷа ва масъулият»',goal:'Ҷамъбасти ҳафта ва тақсими масъулият',agenda:['Ҳисобот бо рақам ва далел','Натиҷаҳои воқеӣ','Таҷрибаи хуб','Самти ҳафтаи оянда'],advice:'Ҳар ҳафта бояд як дарси идоракунӣ дода шавад. Натиҷа сабт карда шавад.'}
+];
+const Q_DAYS_FULL=['Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе','Якшанбе'];
+const Q_LESSON_STAGES=[
+ {title:'Лаҳзаи ташкилӣ',minutes:2,focus:'Омодагии хонандагон, ҳозиршавӣ ва муҳити корӣ.'},
+ {title:'Санҷиши вазифаи хонагӣ',minutes:5,focus:'Санҷиши иҷро ва фаҳмиши вазифаи хонагӣ.'},
+ {title:'Пурсиши мавзӯи гузашта',minutes:5,focus:'Муайян кардани сатҳи азхудкунии мавзӯи гузашта.'},
+ {title:'Эълони мавзӯъ ва мақсади дарс',minutes:3,focus:'Фаҳмо пешниҳод шудани мавзӯъ, мақсад ва натиҷаҳои интизоршаванда.'},
+ {title:'Баёни мавзӯи нав',minutes:15,focus:'Дурустӣ, пайдарпайӣ ва фаҳмо будани шарҳи маводи нав.'},
+ {title:'Мустаҳкамкунии мавзӯи нав',minutes:8,focus:'Машқ, саволу ҷавоб ва санҷиши фаҳмиши хонандагон.'},
+ {title:'Ҷамъбасти дарс ва баҳогузорӣ',minutes:5,focus:'Ҷамъбасти натиҷаҳо ва баҳогузории асоснок.'},
+ {title:'Супориши вазифаи хонагӣ',minutes:2,focus:'Фаҳмо ва дақиқ додани вазифаи хонагӣ.'}
+];
+async function qLoad(){let r=await sb.from('quality_records').select('*').order('created_at');if(r.error)return r.error;qualityRows=r.data||[];return null}
+const qBy=(kind)=>qualityRows.filter(x=>x.kind===kind);
+async function qInsert(kind,data){if(!canEdit())return alert('Барои тағйир додан иҷозат надоред.');let r=await sb.from('quality_records').insert({kind,data,created_by:user.id}).select().single();if(r.error){alert(r.error.message);return null}qualityRows.push(r.data);return r.data}
+async function qUpdate(id,kind,data){if(!canEdit())return;let r=await sb.from('quality_records').update({kind,data,updated_at:new Date().toISOString()}).eq('id',id).select().single();if(r.error){alert(r.error.message);return}let ix=qualityRows.findIndex(x=>x.id===id);if(ix>=0)qualityRows[ix]=r.data;return r.data}
+async function qDelete(id){if(!canEdit()||!confirm('Ин сабтро нест кардан мехоҳед?'))return;let r=await sb.from('quality_records').delete().eq('id',id);if(r.error){alert(r.error.message);return}qualityRows=qualityRows.filter(x=>x.id!==id);qRenderBody()}
+async function qEnsureDefaults(){
+ let templates=qBy('weekly_template').filter(x=>x.data.section!=='daily_plan');
+ if(!templates.length){for(const d of Q_DEFAULTS)await qInsert('weekly_template',d);templates=qBy('weekly_template').filter(x=>x.data.section!=='daily_plan')}
+ if(!qualityWeek)qualityWeek=qWeekStart(new Date());
+ let weekRows=qBy('weekly_check').filter(x=>x.data.week_start===qualityWeek);
+ if(!weekRows.length){for(const t of templates)await qInsert('weekly_check',{week_start:qualityWeek,template_id:t.id,weekday:t.data.weekday,title:t.data.title,detail:t.data.detail,done:false,note:''})}
+}
+async function renderQuality(){
+ let err=await qLoad();
+ if(err){$('content').innerHTML=pageHead('quality')+'<div class="note">Барои фаъол кардани бахши нав, аввал ҷадвали quality_records-ро дар Supabase созед. Дастури SQL дар файли supabase/quality_setup.sql мавҷуд аст.</div><div class="card"><b>Қадамҳои фаъолсозӣ</b><p class="muted">Файли SQL-ро дар Supabase → SQL Editor кушода, Run-ро пахш кунед. Баъд ин саҳифаро аз нав кушоед.</p><button class="btn primary btn-block" onclick="renderQuality()">Аз нав санҷидан</button></div>';return}
+ await qEnsureDefaults();qRenderBody();
+}
+function qRenderBody(){
+ let h=pageHead('quality')+`<div class="q-subnav">
+ <button data-q-view="weekly" class="${qualityView==='weekly'?'on':''}">Назорати ҳафта</button>
+ <button data-q-view="dayplan" class="${qualityView==='dayplan'?'on':''}">Нақшаи 7-рӯза</button>
+ <button data-q-view="system" class="${qualityView==='system'?'on':''}">Идоракунии шуъба</button>
+ <button data-q-view="meetings" class="${qualityView==='meetings'?'on':''}">Ҷаласаҳо</button>
+ <button data-q-view="observations" class="${qualityView==='observations'?'on':''}">Таҳлили дарс</button>
+ <button data-q-view="summary" class="${qualityView==='summary'?'on':''}">Ҳисоботи ҳафта</button>
+ </div>`;
+ if(qualityView==='weekly')h+=qWeeklyHtml();
+ if(qualityView==='dayplan')h+=qDayPlanHtml();
+ if(qualityView==='system')h+=qSystemMeetingsHtml();
+ if(qualityView==='meetings')h+=qMeetingsHtml();
+ if(qualityView==='observations')h+=qObservationsHtml();
+ if(qualityView==='summary')h+=qSummaryHtml();
+ $('content').innerHTML=h;qBind();
+}
+function qWeeklyHtml(){
+ let rows=qBy('weekly_check').filter(x=>x.data.week_start===qualityWeek).sort((a,b)=>a.data.weekday-b.data.weekday);
+ let templates=qBy('weekly_template').filter(x=>x.data.section!=='daily_plan').sort((a,b)=>a.data.weekday-b.data.weekday);
+ let done=rows.filter(x=>x.data.done).length;
+ let h=`<div class="card"><div class="row"><div><b>Нақшаи ҳафтаинаи назорат</b><div class="muted">Ҳафта аз рӯзи душанбе оғоз мешавад</div></div><span class="pill ${done===rows.length?'ok':'warn'}">${done}/${rows.length} иҷро шуд</span></div><div class="row" style="margin-top:12px"><div class="field"><label>Санаи ҳафта</label><input type="date" id="qWeekDate" value="${qualityWeek}"></div><button class="btn sm" id="qLoadWeek" style="flex:0 0 auto;margin-top:20px">Кушодан</button></div></div>`;
+ rows.forEach((r,i)=>{let d=r.data;h+=`<div class="card"><div class="q-item"><span class="q-num">${i+1}</span><div class="q-item-main"><b>${Q_DAYS[d.weekday]||''} — ${qEsc(d.title)}</b><small>${qEsc(d.detail||'')}</small>${d.note?`<small><b>Эзоҳ:</b> ${qEsc(d.note)}</small>`:''}</div><button class="q-done ${d.done?'done':''}" data-q-done="${r.id}">${d.done?'Иҷро шуд':'Иҷро шуд?'}</button></div>${canEdit()?`<div class="row"><button class="btn sm" data-q-note="${r.id}">Эзоҳ / тағйир</button></div>`:''}</div>`});
+ h+=`<details class="card"><summary style="font-weight:700;cursor:pointer">Таҳрири нақшаи асосии доимӣ</summary><p class="muted">Тағйирот барои нақшаҳои ҳафтаҳои оянда истифода мешавад.</p>`;
+ templates.forEach(t=>{let d=t.data;h+=`<div class="q-template-row"><b>${Q_DAYS[d.weekday]}</b><div class="field"><label>Самти назорат</label><input id="qt-title-${t.id}" value="${qEsc(d.title)}"></div><div class="field"><label>Чиро назорат кардан лозим аст?</label><textarea id="qt-detail-${t.id}" rows="2">${qEsc(d.detail||'')}</textarea></div><button class="btn sm" data-q-template-save="${t.id}">Нигоҳ доштани тағйирот</button></div>`});
+ h+=`</details>`;
+ h+=`<div class="note">Нақшаи асосӣ доимӣ мемонад. Иҷро ва эзоҳи ҳар ҳафта алоҳида сабт мешаванд.</div>`;
+ return h;
+}
+function qDayPlanHtml(){
+ const saved=qBy('weekly_template').filter(x=>x.data.section==='daily_plan');
+ const rows=Q_DAY_PLAN.map(base=>({base,record:saved.find(x=>x.data.weekday===base.weekday),data:saved.find(x=>x.data.weekday===base.weekday)?.data||base}));
+ let h=`<div class="card"><div class="row"><div><b>Нақшаи ҳафтаинаи фаъолияти муовини директор оид ба таълим</b><div class="muted">Нақшаи доимӣ барои 7 рӯзи ҳафта · мувофиқи ҳуҷҷати пешниҳодшуда</div></div><button class="btn sm" onclick="window.print()">Чопи нақша</button></div></div>`;
+ rows.forEach(({base,record,data})=>{let tasks=Array.isArray(data.tasks)?data.tasks:base.tasks;h+=`<div class="card q-day"><div class="row"><h3>${Q_DAYS_FULL[base.weekday]} — ${qEsc(data.title||base.title)}</h3><span class="pill">${tasks.length} вазифа</span></div><ul>${tasks.map(t=>`<li>${qEsc(t)}</li>`).join('')}</ul>${canEdit()?`<details><summary style="cursor:pointer;font-weight:700;color:var(--teal)">Таҳрири ин рӯз</summary><label>Номи рӯз</label><input id="qdp-title-${base.weekday}" value="${qEsc(data.title||base.title)}"><label>Вазифаҳо (ҳар вазифа дар сатри алоҳида)</label><textarea class="q-edit-area" id="qdp-tasks-${base.weekday}">${qEsc(tasks.join('\n'))}</textarea><button class="btn primary btn-block" data-q-day-save="${base.weekday}" data-q-record="${record?.id||''}">Нигоҳ доштани тағйирот</button></details>`:''}</div>`});
+ h+=`<div class="note">Нақшаи асосӣ доимӣ аст. Тағйир додани вазифаҳо ба нусхаи нақшаи доимӣ таъсир мерасонад; маълумоти ҳафтаҳои қаблан сабтшуда нигоҳ дошта мешавад.</div>`;return h;
+}
+function qSystemMeetingsHtml(){
+ const saved=qBy('meeting').filter(x=>x.data.system_schedule);
+ let h=`<div class="card"><div class="row"><div><b>Низоми идоракунии шӯъбаи таълим</b><div class="muted">Ҷаласаҳои доимии ҳафтаина · кабинети муовини директор оид ба таълим</div></div><button class="btn sm" onclick="window.print()">Чопи низом</button></div><p class="muted">Ҷаласаҳо тибқи ҷадвали тасдиқшудаи дохилӣ баргузор мегарданд.</p></div><div class="q-doc-grid">`;
+ Q_MEETING_PLAN.forEach((base)=>{let rec=saved.find(x=>x.data.weekday===base.weekday),d=rec?.data||base;h+=`<div class="card q-meeting-plan"><h3>${Q_DAYS_FULL[base.weekday]} · ${qEsc(d.time||base.time)}</h3><b>${qEsc(d.title||base.title)}</b><p><b>Мақсад:</b> ${qEsc(d.goal||base.goal)}</p><b>Мундариҷаи асосӣ</b><ol class="q-agenda">${(d.agenda||base.agenda).map(x=>`<li>${qEsc(x)}</li>`).join('')}</ol><p class="muted"><b>Маслиҳати касбӣ:</b> ${qEsc(d.advice||base.advice)}</p>${canEdit()?`<details><summary style="cursor:pointer;font-weight:700;color:var(--teal)">Таҳрири ҷаласа</summary><label>Вақт</label><input id="qsm-time-${base.weekday}" type="time" value="${qEsc(d.time||base.time)}"><label>Номи ҷаласа</label><input id="qsm-title-${base.weekday}" value="${qEsc(d.title||base.title)}"><label>Мақсад</label><textarea id="qsm-goal-${base.weekday}">${qEsc(d.goal||base.goal)}</textarea><label>Мундариҷа (ҳар масъала дар сатри алоҳида)</label><textarea id="qsm-agenda-${base.weekday}" class="q-edit-area">${qEsc((d.agenda||base.agenda).join('\n'))}</textarea><label>Маслиҳати касбӣ</label><textarea id="qsm-advice-${base.weekday}">${qEsc(d.advice||base.advice)}</textarea><button class="btn primary btn-block" data-q-system-save="${base.weekday}" data-q-record="${rec?.id||''}">Нигоҳ доштани тағйирот</button></details>`:''}</div>`});
+ h+=`</div><div class="card"><b>Қоидаҳои ҳатмӣ барои ҳамаи ҷаласаҳо</b><ol class="q-rules"><li>Ҳар супориш — фақат як масъул.</li><li>Ҳар супориш — муҳлати дақиқ.</li><li>Ҳар қарор — сабт мешавад.</li><li>Дар ҷаласаи навбатӣ — пурсиши ҳатмӣ.</li><li>Кам сухан, зиёд амал.</li></ol><div class="note"><b>Намунаи супориш:</b> Мақсад: баланд бардоштани давомот. Амал: кор бо гурӯҳҳои дорои давомоти паст. Масъул: __________. Муҳлат: то рӯзи ҷумъа. Ченак: давомот на камтар аз ___%.</div></div>`;return h;
+}
+function qMeetingsHtml(){
+ let meetings=qBy('meeting').filter(x=>!x.data.system_schedule).sort((a,b)=>(a.data.date||'').localeCompare(b.data.date||'')||(a.data.time||'').localeCompare(b.data.time||''));
+ let h=`<div class="card"><b>Илова кардани ҷаласаи корӣ</b>`;
+ if(canEdit())h+=`<div class="q-form">
+ <div class="field"><label>Бахш / воҳиди сохторӣ</label><input id="qm-dept" placeholder="Масалан: Бахши таълим"></div>
+ <div class="field"><label>Сардори бахш</label><input id="qm-head" placeholder="Ному насаб"></div>
+ <div class="field"><label>Иштирокчиён / мутахассисон</label><input id="qm-people" placeholder="Ному насаби иштирокчиён"></div>
+ <div class="field"><label>Сана</label><input type="date" id="qm-date" value="${new Date().toISOString().slice(0,10)}"></div>
+ <div class="field"><label>Вақт</label><input type="time" id="qm-time" value="09:00"></div>
+ <div class="field"><label>Мавзӯи ҷаласа</label><input id="qm-topic" placeholder="Масъалаи баррасишаванда"></div>
+ <div class="field wide"><label>Қарор ва супоришҳо</label><textarea id="qm-decisions" rows="2" placeholder="Қарорҳои қабулшуда, муҳлати иҷро"></textarea></div>
+ </div><button class="btn primary btn-block" id="qm-add">Сабти ҷаласа</button>`;
+ else h+=`<p class="muted">Барои илова ё тағйир додани ҷаласа иҷозати оператор ё администратор лозим аст.</p>`;
+ h+=`</div><h2 class="sec-title">Ҷаласаҳои ба нақша гирифташуда</h2>`;
+ if(!meetings.length)h+=`<div class="empty">Ҳоло ҷаласа сабт нашудааст.</div>`;
+ meetings.forEach(m=>{let d=m.data;h+=`<div class="card q-meeting"><div class="row"><b>${qEsc(d.dept)}</b><span class="pill">${qEsc(d.date)} · ${qEsc(d.time)}</span></div><p><b>Сардори бахш:</b> ${qEsc(d.head||'—')}</p><p class="muted"><b>Иштирокчиён:</b> ${qEsc(d.people||'—')}</p><p><b>Мавзӯъ:</b> ${qEsc(d.topic||'—')}</p><p class="muted"><b>Қарорҳо:</b> ${qEsc(d.decisions||'Ҳанӯз сабт нашудааст')}</p>${canEdit()?`<button class="btn sm danger" data-q-delete="${m.id}">Нест кардан</button>`:''}</div>`});
+ return h;
+}
+function qObservationsHtml(){
+ let obs=qBy('observation').sort((a,b)=>(b.data.date||'').localeCompare(a.data.date||''));
+ let h=`<div class="card"><b>Сабти натиҷаи таҳлили дарс</b>`;
+ if(canEdit())h+=`<div class="q-form">
+ <div class="field"><label>Санаи дарс</label><input type="date" id="qo-date" value="${new Date().toISOString().slice(0,10)}"></div>
+ <div class="field"><label>Омӯзгор</label><select id="qo-teacher"><option value="">Интихоб кунед</option>${teachers.map(t=>`<option value="${t.id}">${qEsc(t.full_name)}</option>`).join('')}</select></div>
+ <div class="field"><label>Гурӯҳ</label><select id="qo-group"><option value="">Интихоб кунед</option>${groups.map(g=>`<option value="${g.id}">${qEsc(g.name)}</option>`).join('')}</select></div>
+ <div class="field"><label>Мавзӯъ / фан</label><input id="qo-subject" placeholder="Номи фан ё мавзӯъ"></div>
+ <div class="field"><label>Натиҷаи дарс</label><select id="qo-result"><option value="Хуб">Хуб</option><option value="Қаноатбахш">Қаноатбахш</option><option value="Нокифоя">Нокифоя</option></select></div>
+ <div class="field wide"><details class="card" open><summary style="cursor:pointer;font-weight:700">8 марҳилаи гузаронидани дарс · 45 дақиқа</summary><p class="muted">Ҳар марҳиларо аз рӯйи мушоҳида баҳо диҳед: 1 — нокифоя, 2 — заиф, 3 — қаноатбахш, 4 — хуб, 5 — аъло. Эзоҳ ихтиёрӣ аст.</p><div class="q-stage-list">${Q_LESSON_STAGES.map((st,i)=>`<div class="q-stage-row"><div><b>${i+1}. ${qEsc(st.title)}</b><small>${st.minutes} дақ. · ${qEsc(st.focus)}</small></div><div class="q-stage-controls"><select id="qo-stage-rate-${i}" aria-label="Баҳои марҳилаи ${i+1}"><option value="">Баҳо</option>${[1,2,3,4,5].map(n=>`<option value="${n}">${n}</option>`).join('')}</select><input id="qo-stage-note-${i}" placeholder="Эзоҳ (ихтиёрӣ)"></div></div>`).join('')}</div></details></div>
+ <div class="field wide"><label>Ҷиҳатҳои мусбат</label><textarea id="qo-good" rows="2"></textarea></div>
+ <div class="field wide"><label>Камбудиҳо</label><textarea id="qo-weak" rows="2"></textarea></div>
+ <div class="field wide"><label>Пешниҳод ва муҳлати бартарафсозӣ</label><textarea id="qo-action" rows="2"></textarea></div>
+ </div><button class="btn primary btn-block" id="qo-add">Сабти таҳлил</button>`;
+ else h+=`<p class="muted">Барои сабти таҳлил иҷозати оператор ё администратор лозим аст.</p>`;
+ h+=`</div><h2 class="sec-title">Таҳлилҳои сабтшуда</h2>`;
+ if(!obs.length)h+=`<div class="empty">Ҳоло натиҷаи таҳлил сабт нашудааст.</div>`;
+ obs.forEach(o=>{let d=o.data,teacher=teachers.find(t=>t.id===d.teacher_id),group=groups.find(g=>g.id===d.group_id);h+=`<div class="card"><div class="row"><b>${qEsc(teacher?.full_name||d.teacher_name||'Омӯзгор')}</b><span class="pill">${qEsc(d.result)} · ${qEsc(d.date)}</span></div><p class="muted">${qEsc(group?.name||d.group_name||'')} · ${qEsc(d.subject||'')}</p><p><b>Ҷиҳатҳои мусбат:</b> ${qEsc(d.good||'—')}</p><p><b>Камбудиҳо:</b> ${qEsc(d.weak||'—')}</p><p><b>Пешниҳод:</b> ${qEsc(d.action||'—')}</p>${Array.isArray(d.stages)?`<details><summary style="cursor:pointer;font-weight:700">Натиҷаи 8 марҳилаи дарс</summary><ol class="q-stage-results">${d.stages.map((st,i)=>`<li><b>${qEsc(st.title||Q_LESSON_STAGES[i]?.title||'Марҳила')}</b> — ${st.rating?`Баҳо: ${st.rating}/5`:'Баҳо дода нашудааст'}${st.note?`<small>${qEsc(st.note)}</small>`:''}</li>`).join('')}</ol><p><b>Баҳои миёна:</b> ${d.stages.filter(x=>Number(x.rating)>0).length? (d.stages.reduce((a,x)=>a+(Number(x.rating)||0),0)/d.stages.filter(x=>Number(x.rating)>0).length).toFixed(2)+'/5':'—'}</p></details>`:''}${canEdit()?`<button class="btn sm danger" data-q-delete="${o.id}">Нест кардан</button>`:''}</div>`});
+ return h;
+}
+function qSummaryHtml(){
+ let start=qualityWeek,end=new Date(qDate(start));end.setDate(end.getDate()+6);let endS=end.getFullYear()+'-'+String(end.getMonth()+1).padStart(2,'0')+'-'+String(end.getDate()).padStart(2,'0');
+ let checks=qBy('weekly_check').filter(x=>x.data.week_start===start),meetings=qBy('meeting').filter(x=>!x.data.system_schedule&&x.data.date>=start&&x.data.date<=endS),obs=qBy('observation').filter(x=>x.data.date>=start&&x.data.date<=endS);
+ let completed=checks.filter(x=>x.data.done).length,issues=obs.filter(x=>x.data.weak&&x.data.weak.trim()).length;
+ return `<div class="card"><b>Ҳисоботи ҷамъбастии ҳафта</b><p class="muted">${start} — ${endS}</p><div class="grid"><div class="q-stat"><b>${checks.length}</b><span>Самтҳои нақша</span></div><div class="q-stat"><b>${completed}</b><span>Самтҳои иҷрошуда</span></div><div class="q-stat"><b>${meetings.length}</b><span>Ҷаласаҳо</span></div><div class="q-stat"><b>${obs.length}</b><span>Дарсҳои таҳлилшуда</span></div><div class="q-stat"><b>${issues}</b><span>Таҳлил бо камбудӣ</span></div><div class="q-stat"><b>${checks.length-completed}</b><span>Самтҳои боқимонда</span></div></div></div><div class="card"><b>Хулосаи ҳафта</b><p>Нақша: ${completed} аз ${checks.length} самт иҷро шуд.</p><p>Ҷаласаҳои корӣ: ${meetings.length}.</p><p>Дарсҳои таҳлилшуда: ${obs.length}.</p><p>Камбудиҳои қайдшуда: ${issues}.</p><button class="btn sm" onclick="window.print()">Чопи ҳисобот</button></div>`;
+}
+function qBind(){
+ document.querySelectorAll('[data-q-view]').forEach(b=>b.onclick=()=>{qualityView=b.dataset.qView;qRenderBody()});
+ const load=$('qLoadWeek');if(load)load.onclick=async()=>{let d=$('qWeekDate').value;if(!d)return;qualityWeek=qWeekStart(qDate(d));await qEnsureDefaults();qRenderBody()};
+ document.querySelectorAll('[data-q-done]').forEach(b=>b.onclick=async()=>{let r=qualityRows.find(x=>x.id===b.dataset.qDone);if(!r)return;await qUpdate(r.id,r.kind,{...r.data,done:!r.data.done});qRenderBody()});
+ document.querySelectorAll('[data-q-note]').forEach(b=>b.onclick=async()=>{let r=qualityRows.find(x=>x.id===b.dataset.qNote);if(!r)return;let note=prompt('Эзоҳ ё натиҷаи назоратро нависед:',r.data.note||'');if(note===null)return;await qUpdate(r.id,r.kind,{...r.data,note});qRenderBody()});
+ document.querySelectorAll('[data-q-template-save]').forEach(b=>b.onclick=async()=>{let r=qualityRows.find(x=>x.id===b.dataset.qTemplateSave);if(!r)return;let title=$('qt-title-'+r.id).value.trim(),detail=$('qt-detail-'+r.id).value.trim();if(!title)return alert('Самти назоратро ворид кунед.');await qUpdate(r.id,r.kind,{...r.data,title,detail});alert('Нақшаи асосӣ нав карда шуд.');qRenderBody()});
+ document.querySelectorAll('[data-q-delete]').forEach(b=>b.onclick=()=>qDelete(b.dataset.qDelete));
+ document.querySelectorAll('[data-q-day-save]').forEach(b=>b.onclick=async()=>{let wd=+b.dataset.qDaySave,title=$('qdp-title-'+wd).value.trim(),tasks=$('qdp-tasks-'+wd).value.split('\n').map(x=>x.trim()).filter(Boolean);if(!title||!tasks.length)return alert('Номи рӯз ва ҳадди ақал як вазифаро ворид кунед.');let data={section:'daily_plan',weekday:wd,title,tasks};if(b.dataset.qRecord)await qUpdate(b.dataset.qRecord,'weekly_template',data);else await qInsert('weekly_template',data);qRenderBody()});
+ document.querySelectorAll('[data-q-system-save]').forEach(b=>b.onclick=async()=>{let wd=+b.dataset.qSystemSave,base=Q_MEETING_PLAN.find(x=>x.weekday===wd),data={system_schedule:true,weekday:wd,time:$('qsm-time-'+wd).value,title:$('qsm-title-'+wd).value.trim(),goal:$('qsm-goal-'+wd).value.trim(),agenda:$('qsm-agenda-'+wd).value.split('\n').map(x=>x.trim()).filter(Boolean),advice:$('qsm-advice-'+wd).value.trim(),date:'2099-12-31'};if(!data.title||!data.goal||!data.agenda.length)return alert('Номи ҷаласа, мақсад ва мундариҷаро пур кунед.');if(b.dataset.qRecord)await qUpdate(b.dataset.qRecord,'meeting',data);else await qInsert('meeting',data);qRenderBody()});
+ const addM=$('qm-add');if(addM)addM.onclick=async()=>{let d={dept:$('qm-dept').value.trim(),head:$('qm-head').value.trim(),people:$('qm-people').value.trim(),date:$('qm-date').value,time:$('qm-time').value,topic:$('qm-topic').value.trim(),decisions:$('qm-decisions').value.trim()};if(!d.dept||!d.date||!d.topic)return alert('Бахш, сана ва мавзӯи ҷаласаро пур кунед.');await qInsert('meeting',d);qRenderBody()};
+ const addO=$('qo-add');if(addO)addO.onclick=async()=>{let t=teachers.find(x=>x.id===$('qo-teacher').value),g=groups.find(x=>x.id===$('qo-group').value);let d={date:$('qo-date').value,teacher_id:t?.id||null,teacher_name:t?.full_name||'',group_id:g?.id||null,group_name:g?.name||'',subject:$('qo-subject').value.trim(),result:$('qo-result').value,good:$('qo-good').value.trim(),weak:$('qo-weak').value.trim(),action:$('qo-action').value.trim(),stages:Q_LESSON_STAGES.map((st,i)=>({title:st.title,minutes:st.minutes,rating:Number($('qo-stage-rate-'+i).value)||null,note:$('qo-stage-note-'+i).value.trim()}))};if(!d.date||!d.teacher_id||!d.group_id)return alert('Сана, омӯзгор ва гурӯҳро интихоб кунед.');await qInsert('observation',d);qRenderBody()};
+}
+
+function nav(){document.querySelectorAll('[data-tab]').forEach(b=>{if(b.dataset.tab==='users')b.classList.toggle('hidden',!isAdmin());b.classList.toggle('on',b.dataset.tab===tab);b.onclick=()=>{if(b.dataset.tab==='users'&&!isAdmin())return;tab=b.dataset.tab;render()}})}
+function render(){nav();if(tab==='lessons')renderLessons();if(tab==='reports')renderReports();if(tab==='catalog')renderCatalog();if(tab==='schedule')renderSchedule();if(tab==='quality')renderQuality();if(tab==='users')renderUsers()}
+function renderLessons(){let today=new Date().toISOString().slice(0,10);let h=pageHead('lessons')+'<div class="card filters"><div class="row"><div class="field"><label>Сана / Дата</label><input type="date" id="ldate" value="'+today+'"></div><div class="field"><label>Гурӯҳ / Группа</label><select id="lgroup">'+groups.filter(x=>x.is_active!==false).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')+'</select></div></div></div><div id="lessonList" class="lesson-list"></div>';$('content').innerHTML=h;const draw=()=>{let date=$('ldate').value,gid=$('lgroup').value;let rows=schedule.filter(s=>s.weekday===((new Date(date+'T12:00:00').getDay()+6)%7)&&s.group_id===gid);let out='';rows.forEach(s=>{let r=records.find(x=>x.lesson_date===date&&x.lesson_number===s.lesson_number&&x.group_id===gid);out+=`<div class="lesson${r?' st-'+esc(r.attendance):''}"><div class="lesson-head"><span class="num">${s.lesson_number}</span><div class="lesson-info"><b>${esc(s.subjects?.name||'Фан')}</b><span class="meta">${ic('user')}${esc(s.teachers?.full_name||'')}</span><span class="meta">${ic('clock')}Вақт / Время: ${['08:00–08:45','08:50–09:35','09:40–10:25','10:40–11:25','11:30–12:15','12:20–13:15','13:20–14:05'][s.lesson_number-1]||''}</span></div><div class="lesson-status">${r?`<span class="pill ${r.attendance==='present'?'ok':r.attendance==='late'?'warn':'bad'}">${r.attendance==='present'?'Вовремя':r.attendance==='late'?'Опоздал '+r.late_minutes+' мин':'Не провёл'}</span>`:'<span class="pill">Нет отметки</span>'}</div></div>${canEdit()?`<div class="actions"><button class="btn btn-ok" data-mark="${s.id}" data-st="present">${ic('ok')}Вовремя</button><button class="btn btn-warn" data-mark="${s.id}" data-st="late">${ic('clock')}Опоздал</button><button class="btn danger" data-mark="${s.id}" data-st="absent">${ic('absent')}Не провёл</button></div><div class="lesson-extra"><label>Опоздание, минут / Баҳо / Заметка</label><div class="row"><input type="number" inputmode="numeric" min="1" max="120" id="min-${s.id}" placeholder="Минуты"><input type="number" inputmode="numeric" min="1" max="5" id="rate-${s.id}" placeholder="Оценка 1–5"></div><input id="note-${s.id}" placeholder="Заметка"><label class="check"><input type="checkbox" id="pres-${s.id}"> Была презентация</label></div>`:''}</div>`});$('lessonList').innerHTML=out||'<div class="empty">На эту дату и группу расписание не заполнено. Добавьте уроки во вкладке «Расписание».</div>';};$('ldate').onchange=draw;$('lgroup').onchange=draw;draw();
+$('lessonList').onclick=async e=>{let b=e.target.closest('[data-mark]');if(!b)return;let s=schedule.find(x=>x.id===b.dataset.mark),date=$('ldate').value,gid=$('lgroup').value;let mins=Number($('min-'+s.id)?.value||0),rating=Number($('rate-'+s.id)?.value||0),note=$('note-'+s.id)?.value||'',presentation=$('pres-'+s.id)?.checked||false;if(b.dataset.st==='late'&&mins<1){alert('Укажите количество минут опоздания');return}let payload={lesson_date:date,lesson_number:s.lesson_number,group_id:gid,teacher_id:s.teacher_id,subject_id:s.subject_id,attendance:b.dataset.st,late_minutes:b.dataset.st==='late'?mins:0,presentation,rating:rating||null,note,updated_by:user.id};let old=records.find(x=>x.lesson_date===date&&x.lesson_number===s.lesson_number&&x.group_id===gid);let q=old?sb.from('lesson_records').update(payload).eq('id',old.id):sb.from('lesson_records').insert({...payload,created_by:user.id});let {error}=await q;if(error)alert(error.message);else{await loadAll();renderLessons()}}}
+function renderReports(){
+ let month=new Date().toISOString().slice(0,7),teacherId='';
+ const weekdays=['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'];
+ const dateLabel=v=>{if(!v)return '—';let p=v.split('-').map(Number);return p.length===3?`${String(p[2]).padStart(2,'0')}.${String(p[1]).padStart(2,'0')}.${p[0]}`:v};
+ const draw=()=>{
+  let R=records.filter(r=>(!month||String(r.lesson_date||'').startsWith(month))&&(!teacherId||r.teacher_id===teacherId));
+  let ok=R.filter(r=>r.attendance==='present').length,late=R.filter(r=>r.attendance==='late').sort((a,b)=>String(b.lesson_date).localeCompare(String(a.lesson_date))),abs=R.filter(r=>r.attendance==='absent'),pres=R.filter(r=>r.presentation);
+  let h=pageHead('reports')+`<div class="card filters"><div class="row"><div class="field"><label>Моҳ / Давраи ҳисобот</label><input type="month" id="reportMonth" value="${month}"></div><div class="field"><label>Омӯзгор</label><select id="reportTeacher"><option value="">Ҳамаи омӯзгорон</option>${teachers.map(t=>`<option value="${t.id}" ${teacherId===t.id?'selected':''}>${esc(t.full_name)}</option>`).join('')}</select></div></div></div><div class="grid stats"><div class="stat s-total"><span class="si">${ic('total')}</span><b>${ok+late.length}</b><small>Дарсҳои гузаронида</small></div><div class="stat s-ok"><span class="si">${ic('ok')}</span><b>${ok}</b><small>Сари вақт</small></div><div class="stat s-late"><span class="si">${late.length}</b><small>Дермониҳо</small></div><div class="stat s-abs"><span class="si">${ic('absent')}</span><b>${abs.length}</b><small>Дарс нагузаронид</small></div><div class="stat s-pres"><span class="si">${ic('pres')}</span><b>${pres.length}</b><small>Бо презентатсия</small></div></div>`;
+  let totalMinutes=late.reduce((n,r)=>n+(Number(r.late_minutes)||0),0);
+  h+=`<div class="card section"><div class="sec-head"><h2>Ҷамъбасти дермонӣ</h2><span class="count">${totalMinutes} дақ.</span></div><div class="tc-stats"><span>Ҳамагӣ ҳолат: <b>${late.length}</b></span><span>Ҳамагӣ дақиқа: <b>${totalMinutes}</b></span></div></div><h2 class="sec-title">Тафсилоти ҳар як дермонӣ</h2>`;
+  if(late.length){h+='<div class="card section"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Сана</th><th>Рӯзи ҳафта</th><th>Дарс</th><th>Омӯзгор</th><th>Фан</th><th>Гурӯҳ</th><th>Дермонӣ</th></tr></thead><tbody>';
+   late.forEach(r=>{let d=new Date(String(r.lesson_date)+'T12:00:00'),t=teachers.find(x=>x.id===r.teacher_id)?.full_name||'—',sub=subjects.find(x=>x.id===r.subject_id)?.name||'—',g=groups.find(x=>x.id===r.group_id)?.name||'—';h+=`<tr><td data-l="Сана">${dateLabel(r.lesson_date)}</td><td data-l="Рӯзи ҳафта">${weekdays[d.getDay()]||'—'}</td><td data-l="Дарс">${r.lesson_number||'—'}</td><td data-l="Омӯзгор">${esc(t)}</td><td data-l="Фан">${esc(sub)}</td><td data-l="Гурӯҳ">${esc(g)}</td><td data-l="Дермонӣ"><b>${Number(r.late_minutes)||0} дақ.</b></td></tr>`});
+   h+='</tbody></table></div></div>';
+  }else h+='<div class="card empty">Дар ин давра дермонӣ сабт нашудааст.</div>';
+  h+='<h2 class="sec-title">Ҷамъбаст аз рӯйи омӯзгорон</h2><div class="cards">';
+  let map={};R.forEach(r=>{let t=teachers.find(x=>x.id===r.teacher_id)?.full_name||'—';map[t]??={n:0,late:0,mins:0,pres:0};map[t].n++;if(r.attendance==='late'){map[t].late++;map[t].mins+=Number(r.late_minutes)||0}if(r.presentation)map[t].pres++});
+  Object.entries(map).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,x])=>h+=`<div class="card tcard"><div class="tc-head"><span class="avatar">${esc(initials(n))}</span><div class="tc-name"><b>${esc(n)}</b><span class="meta">${x.n} дарс</span></div></div><div class="tc-stats"><span>Дермонӣ: <b>${x.late}</b></span><span>Дақиқа: <b>${x.mins}</b></span><span>Презентатсия: <b>${x.pres}</b></span></div></div>`);
+  h+='</div>';$('content').innerHTML=h;
+  $('reportMonth').onchange=()=>{month=$('reportMonth').value;draw()};$('reportTeacher').onchange=()=>{teacherId=$('reportTeacher').value;draw()};
+ };
+ draw();
+}
+function renderCatalog(){let h=pageHead('catalog')+'<div class="note">Справочники доступны для изменения администраторам и операторам. Архивирование реализовано через отключение записи.</div>'+(isAdmin()?'<button class="btn primary btn-block" id="seedData">'+ic('download')+'Загрузить исходные списки и расписание</button>':'');[['teachers','Преподаватели',teachers,'full_name'],['subjects','Предметы',subjects,'name'],['study_groups','Группы',groups,'name']].forEach(([table,title,arr,field])=>{h+=`<div class="card section"><div class="sec-head"><span class="ph-icon sm">${ic(table)}</span><h2>${title}</h2><span class="count">${arr.length}</span></div>${canEdit()?`<div class="add-row"><input id="new-${table}" placeholder="Добавить"><button class="btn primary" data-add="${table}">${ic('plus')}Добавить</button></div>`:''}<div class="list">`;arr.forEach(x=>h+=`<div class="item${x.is_active===false?' archived':''}"><span class="item-name">${esc(x[field])}</span>${canEdit()?`<div class="item-actions"><button class="btn sm" data-edit="${table}" data-id="${x.id}" data-value="${esc(x[field])}">${ic('edit')}Изменить</button><button class="btn sm danger" data-archive="${table}" data-id="${x.id}">${ic('archive')}${x.is_active===false?'В архиве':'В архив'}</button></div>`:''}</div>`);h+='</div></div>'});$('content').innerHTML=h}
+function renderSchedule(){let h=pageHead('schedule')+'<div class="note">Добавляйте расписание по дням недели, номеру урока, группе, преподавателю и предмету. Индексы дней: понедельник 0 — воскресенье 6.</div>';if(canEdit())h+='<div class="card"><div class="form-grid"><div class="field"><label>День недели</label><select id="wd"><option value="0">Понедельник</option><option value="1">Вторник</option><option value="2">Среда</option><option value="3">Четверг</option><option value="4">Пятница</option><option value="5">Суббота</option><option value="6">Воскресенье</option></select></div><div class="field"><label>Номер урока</label><select id="period">'+[1,2,3,4,5,6,7].map(x=>`<option>${x}</option>`).join('')+'</select></div><div class="field"><label>Группа</label><select id="sg">'+groups.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')+'</select></div><div class="field"><label>Преподаватель</label><select id="st">'+teachers.map(x=>`<option value="${x.id}">${esc(x.full_name)}</option>`).join('')+'</select></div><div class="field"><label>Предмет</label><select id="ss">'+subjects.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')+'</select></div></div><button class="btn primary btn-block" id="addSchedule">'+ic('save')+'Сохранить урок в расписании</button></div>';h+='<h2 class="sec-title">Текущее расписание</h2>';const DS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],DF=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],byDay=new Map();schedule.forEach(s=>{if(!byDay.has(s.weekday))byDay.set(s.weekday,[]);byDay.get(s.weekday).push(s)});byDay.forEach((list,wd)=>{h+=`<div class="card day"><div class="day-head"><span class="day-badge">${DS[wd]??''}</span><b>${DF[wd]??''}</b><span class="count">${list.length}</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Урок</th><th>Группа</th><th>Преподаватель</th><th>Предмет</th></tr></thead><tbody>`+list.map(s=>`<tr><td><span class="lnum">${DS[s.weekday]??''} · урок ${s.lesson_number}</span></td><td data-l="Группа">${esc(s.study_groups?.name||'')}</td><td data-l="Преподаватель">${esc(s.teachers?.full_name||'')}</td><td data-l="Предмет">${esc(s.subjects?.name||'')}</td></tr>`).join('')+'</tbody></table></div></div>'});$('content').innerHTML=h;if($('addSchedule'))$('addSchedule').onclick=async()=>{let row={weekday:+$('wd').value,lesson_number:+$('period').value,group_id:$('sg').value,teacher_id:$('st').value,subject_id:$('ss').value};let {error}=await sb.from('schedule_entries').upsert(row,{onConflict:'weekday,lesson_number,group_id'});if(error)alert(error.message);else{await loadAll();renderSchedule()}}}
+function renderUsers(){
+ if(!isAdmin()){tab='lessons';render();return}
+ const activeTeachers=teachers.filter(t=>t.is_active!==false);
+ const roleNames={admin:'Администратор',operator:'Оператор',viewer:'Только просмотр',teacher:'Омӯзгор'};
+ let h=pageHead('user')+`<div class="note">Корбарони навро танҳо администратор месозад. Ҳисоб дар Supabase Auth, профил дар profiles ва пайвасти омӯзгор дар teacher_profiles сабт мешавад.</div>
+ <form id="createUserForm" class="card section">
+  <h2 class="sec-title">Сохтани корбари нав</h2>
+  <div class="form-grid">
+   <div class="field"><label for="nu-name">Ному насаб</label><input id="nu-name" required maxlength="120" placeholder="Ному насаби корбар"></div>
+   <div class="field"><label for="nu-email">Email</label><input id="nu-email" type="email" required autocomplete="off" placeholder="user@example.com"></div>
+   <div class="field"><label for="nu-password">Рамзи муваққатӣ (на камтар аз 8 аломат)</label><input id="nu-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Рамз"></div>
+   <div class="field"><label for="nu-role">Нақш</label><select id="nu-role"><option value="teacher">Омӯзгор (teacher)</option><option value="operator">Оператор (operator)</option><option value="viewer">Танҳо тамошо (viewer)</option><option value="admin">Администратор (admin)</option></select></div>
+   <div class="field" id="nu-teacher-wrap"><label for="nu-teacher">Пайваст ба омӯзгор</label><select id="nu-teacher"><option value="">Омӯзгорро интихоб кунед</option>${activeTeachers.map(t=>`<option value="${esc(t.id)}">${esc(t.full_name)}</option>`).join('')}</select></div>
+  </div>
+  <div id="nu-message" class="note" aria-live="polite">Барои нақши teacher интихоби омӯзгор ҳатмист.</div>
+  <button class="btn primary btn-block" id="nu-submit" type="submit">${ic('plus')} Сохтани ҳисоб</button>
+ </form>
+ <div class="card section"><div class="sec-head"><h2>Профилҳои мавҷуда</h2></div><div id="nu-users-list" class="list">Бор шуда истодааст…</div></div>`;
+ $('content').innerHTML=h;
+ const role=$('nu-role'), teacherWrap=$('nu-teacher-wrap'), form=$('createUserForm'), message=$('nu-message'), submit=$('nu-submit');
+ const syncRole=()=>{teacherWrap.classList.toggle('hidden',role.value!=='teacher')};role.onchange=syncRole;syncRole();
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  if(!isAdmin())return alert('Танҳо администратор метавонад корбар созад.');
+  const payload={full_name:$('nu-name').value.trim(),email:$('nu-email').value.trim(),password:$('nu-password').value,role:role.value,teacher_id:role.value==='teacher'?$('nu-teacher').value:null};
+  if(!payload.full_name||!payload.email||!payload.password)return;
+  if(payload.password.length<8){message.textContent='Рамз бояд на камтар аз 8 аломат бошад.';return}
+  if(payload.role==='teacher'&&!payload.teacher_id){message.textContent='Аввал омӯзгори мувофиқро интихоб кунед.';return}
+  submit.disabled=true;submit.textContent='Ҳисоб сохта шуда истодааст…';message.textContent='Лутфан интизор шавед.';
+  const {data,error}=await sb.functions.invoke('admin-create-user',{body:payload});
+  submit.disabled=false;submit.innerHTML=ic('plus')+' Сохтани ҳисоб';
+  if(error||data?.error){message.textContent='Хато: '+(data?.error||error?.message||'Функсия ҷавоб надод.');return}
+  message.textContent=data?.message||'Корбар сохта шуд.';
+  form.reset();syncRole();await loadUserProfiles();
+ };
+ loadUserProfiles();
+ async function loadUserProfiles(){
+  const box=$('nu-users-list');if(!box)return;
+  const {data,error}=await sb.from('profiles').select('id,full_name,role,created_at').order('created_at',{ascending:false});
+  if(error){box.textContent='Хатои гирифтани рӯйхат: '+error.message;return}
+  if(!data?.length){box.textContent='Ҳоло профил нест.';return}
+  const {data:links,error:linkError}=await sb.from('teacher_profiles').select('profile_id,teacher_id');
+  if(linkError){box.textContent='Хатои гирифтани пайвасти омӯзгорон: '+linkError.message;return}
+  const teacherByProfile=new Map((links||[]).map(x=>[x.profile_id,teachers.find(t=>t.id===x.teacher_id)?.full_name||'']));
+  box.innerHTML=data.map(p=>{const teacher=teacherByProfile.get(p.id);return `<div class="item"><div class="item-name"><b>${esc(p.full_name)}</b><div class="meta">${esc(roleNames[p.role]||p.role)}${teacher?' · '+esc(teacher):''}</div></div><span class="pill">${esc(p.role)}</span></div>`}).join('');
+ }
+}
+$('content').addEventListener('click',async e=>{if(e.target.closest('#seedData')){await seed();return}let a=e.target.closest('[data-add]');if(a){let table=a.dataset.add,field=table==='teachers'?'full_name':'name',value=$('new-'+table).value.trim();if(!value)return;let {error}=await sb.from(table).insert({[field]:value});if(error)alert(error.message);else{await loadAll();renderCatalog()}return}let ed=e.target.closest('[data-edit]');if(ed){let table=ed.dataset.edit,field=table==='teachers'?'full_name':'name',value=prompt('Новое название',ed.dataset.value);if(value===null||!value.trim())return;let {error}=await sb.from(table).update({[field]:value.trim()}).eq('id',ed.dataset.id);if(error)alert(error.message);else{await loadAll();renderCatalog()}return}let ar=e.target.closest('[data-archive]');if(ar){if(!confirm('Переместить запись в архив?'))return;let {error}=await sb.from(ar.dataset.archive).update({is_active:false}).eq('id',ar.dataset.id);if(error)alert(error.message);else{await loadAll();renderCatalog()}}});
+</script></body></html>

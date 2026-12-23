@@ -1,8 +1,9 @@
 {
-  "name": "Журнали дарсҳо",
+  "name": "Smart Education 360°",
   "short_name": "Журнал",
-  "start_url": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f2f6f4",
-  "theme_color": "#f2f6f4"
+  "background_color": "#091d29",
+  "theme_color": "#086b64"
 }
